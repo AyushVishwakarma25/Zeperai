@@ -64,7 +64,7 @@ export const LocalSeoAuditLandingPage: React.FC<Props> = ({ user }) => {
       <SEO 
         title="Local SEO Audit & Google 3-Pack Growth Plan | ZeperAi"
         description="Audit your local business, optimize your Google Business Profile, find high-intent local keywords, and generate ready-to-use website code in seconds."
-        canonicalUrl="https://zeperai.in/tools/local-seo-audit"
+        canonicalUrl="https://www.zeperai.in/tools/local-seo-audit"
       />
       <LocalSeoAuditProductSchema />
       <LandingHeader />

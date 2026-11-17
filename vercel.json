@@ -6,6 +6,17 @@
   },
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "zeperai.in"
+        }
+      ],
+      "destination": "https://www.zeperai.in/:path*",
+      "permanent": true
+    },
+    {
       "source": "/background-remover",
       "destination": "https://www.zeperai.in/tools/background-remover",
       "permanent": true

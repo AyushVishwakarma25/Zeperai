@@ -300,7 +300,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   ];
 
   const referralCode = `AYUSH15`;
-  const referralLink = `https://zeperai.in/join?ref=${referralCode}`;
+  const referralLink = `https://www.zeperai.in/join?ref=${referralCode}`;
 
   const handleCopyReferral = () => {
     navigator.clipboard.writeText(referralLink);

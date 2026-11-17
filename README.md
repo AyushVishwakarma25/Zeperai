@@ -144,10 +144,10 @@ npm run build
 
 ## 🌐 Sitemaps & Search Engine Discovery
 
-* **XML Sitemap:** [`https://zeperai.in/sitemap.xml`](https://zeperai.in/sitemap.xml)
-* **Robots Directives:** [`https://zeperai.in/robots.txt`](https://zeperai.in/robots.txt)
-* **AI Agent Catalog (ARD / RFC 8141):** [`https://zeperai.in/ai-catalog.json`](https://zeperai.in/ai-catalog.json)
-* **LLM Knowledge Index:** [`https://zeperai.in/llms.txt`](https://zeperai.in/llms.txt)
+* **XML Sitemap:** [`https://www.zeperai.in/sitemap.xml`](https://www.zeperai.in/sitemap.xml)
+* **Robots Directives:** [`https://www.zeperai.in/robots.txt`](https://www.zeperai.in/robots.txt)
+* **AI Agent Catalog (ARD / RFC 8141):** [`https://www.zeperai.in/ai-catalog.json`](https://www.zeperai.in/ai-catalog.json)
+* **LLM Knowledge Index:** [`https://www.zeperai.in/llms.txt`](https://www.zeperai.in/llms.txt)
 
 ---
 

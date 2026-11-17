@@ -5524,15 +5524,15 @@ const requireAdmin = async (req: any, res: any, next: any) => {
       specVersion: "1.0",
       host: {
         displayName: "ZeperAI",
-        documentationUrl: "https://zeperai.in/about",
-        logoUrl: "https://zeperai.in/favicon.ico"
+        documentationUrl: "https://www.zeperai.in/about",
+        logoUrl: "https://www.zeperai.in/favicon.ico"
       },
       entries: [
         {
           identifier: "urn:air:zeperai.in:tool:campaign-studio",
           displayName: "Campaign Studio",
           type: "application/agent-card+json",
-          url: "https://zeperai.in/api/campaign-studio/docs",
+          url: "https://www.zeperai.in/api/campaign-studio/docs",
           description: "Autonomous multi-agent campaign strategist and high-converting ad visual generation engine for D2C brands, social media ads, and performance media buyers.",
           representativeQueries: [
             "Generate a complete marketing campaign from a website URL",
@@ -5545,7 +5545,7 @@ const requireAdmin = async (req: any, res: any, next: any) => {
           identifier: "urn:air:zeperai.in:tool:product-studio",
           displayName: "Product Studio",
           type: "application/agent-card+json",
-          url: "https://zeperai.in/",
+          url: "https://www.zeperai.in/",
           description: "AI-powered commercial product photography and studio background generation.",
           representativeQueries: [
             "Generate studio product photos",
@@ -5558,7 +5558,7 @@ const requireAdmin = async (req: any, res: any, next: any) => {
           identifier: "urn:air:zeperai.in:tool:background-remover",
           displayName: "AI Background Remover Pro",
           type: "application/agent-card+json",
-          url: "https://zeperai.in/tools/background-remover",
+          url: "https://www.zeperai.in/tools/background-remover",
           description: "Instant pixel-perfect background cutout and transparent PNG extraction preserving fine edges and packaging detail.",
           representativeQueries: [
             "Remove background from product photo",
@@ -5571,7 +5571,7 @@ const requireAdmin = async (req: any, res: any, next: any) => {
           identifier: "urn:air:zeperai.in:tool:ugc-influencer-studio",
           displayName: "AI UGC Influencer Studio",
           type: "application/agent-card+json",
-          url: "https://zeperai.in/",
+          url: "https://www.zeperai.in/",
           description: "Generate relatable Indian and global influencer UGC model photos showcasing products in authentic everyday settings.",
           representativeQueries: [
             "Create influencer UGC photos for product",

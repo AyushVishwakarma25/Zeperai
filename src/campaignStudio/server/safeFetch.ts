@@ -79,7 +79,7 @@ export interface FetcherOverrides {
   skipUrlShapeCheck?: boolean;
 }
 
-const USER_AGENT = 'ZeperAI-BrandReader/1.0 (+https://zeperai.in)';
+const USER_AGENT = 'ZeperAI-BrandReader/1.0 (+https://www.zeperai.in)';
 const HTML_TYPES = /^(text\/html|application\/xhtml\+xml)\b/i;
 const REDIRECT_CODES = new Set([301, 302, 303, 307, 308]);
 
