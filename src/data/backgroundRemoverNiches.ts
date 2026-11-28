@@ -186,7 +186,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     marketplace: 'Flipkart & Meesho',
     category: 'Marketplaces',
     badge: 'Flipkart & Meesho Seller Image Preparation',
-    tagline: 'Pass automated QC checks and stop listing rejections on Flipkart and Meesho.',
+    tagline: 'Prepare clean product images for Flipkart and Meesho seller workflows. Review current category-specific requirements before uploading.',
     heroHeadline: 'Flipkart & Meesho Seller Studio Photo Cleaner',
     heroSubheadline: 'Turn smartphone inventory photos into studio-quality white packshots that pass Flipkart QC checks on the first attempt.',
     specs: {
@@ -201,8 +201,8 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     guideOverview: 'Product images for Flipkart and Meesho should present the item clearly and consistently. Background, dimensions, and accepted formats can vary by category, so check the latest seller guidance before uploading.',
     guideSections: [
       {
-        heading: '1. Passing Flipkart Automated Image QC',
-        content: 'Flipkart automated listing QC scans the background RGB values at 12 distinct edge points. If shadow spill or non-white color is detected, the catalog status is marked "Rejected: Background Not Clean White".',
+        heading: '1. Preparing product images for Flipkart',
+        content: 'Use a consistent background and clear product edges. Check the latest Flipkart seller guidance for your category, then review the exported image before uploading.',
         bulletPoints: [
           'Use a clean white background when the current listing requirements call for one.',
           'Review product colors, patterns, and fabric details after processing.',
@@ -677,7 +677,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     guideSections: [
       {
         heading: '1. Ensuring Ingredient Table Legibility',
-        content: 'Medicine portals like Tata 1mg reject images where background clipping interferes with dosage tables or safety seals.',
+        content: 'For healthcare packaging, keep dosage information, safety seals, and other label details visible and easy to inspect.',
       },
     ],
     rejectionChecklist: ['Tamper-evident cap seal erased', 'Label text blurred'],
@@ -993,10 +993,10 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       allowedFormats: 'JPEG (.jpg)',
       maxFileSize: '10 MB',
     },
-    guideOverview: 'Amazon automated bots scan for negative space and edge RGB values. Suppressed listings lose buy-box eligibility and search placement instantly.',
+    guideOverview: 'For Amazon FBA images, keep the product clearly visible against a clean background and check the latest main-image guidance for your category. Image presentation alone does not guarantee listing visibility or Buy Box eligibility.',
     guideSections: [
       {
-        heading: '1. The Automated FBA Bot Audit',
+        heading: '1. Amazon FBA main-image preparation',
         content: 'Explains how Amazon crawler measures color variance and padding before approving prime badges.',
       },
     ],
@@ -1033,7 +1033,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       allowedFormats: 'JPEG / PNG',
       maxFileSize: '5 MB',
     },
-    guideOverview: 'JioMart onboarding checks reject poorly lit shop photos. A pure white cutout ensures instant merchant approval.',
+    guideOverview: 'For JioMart catalog images, use even lighting and a clear background. Follow the latest seller onboarding instructions for your product category.',
     guideSections: [
       {
         heading: '1. Standardizing Kirana Inventory Photos',
@@ -1457,7 +1457,7 @@ for (const n of ADDITIONAL_NICHES) {
       },
       {
         question: 'How do I pass marketplace listing approval with my exported photo?',
-        answer: 'Select "Download Pure White (RGB 255)" after processing. The resulting file adheres to Amazon, Flipkart, and Blinkit catalog contrast and color requirements.',
+        answer: 'Select the white-background export when it suits your listing workflow. Check the latest Amazon, Flipkart, or Blinkit seller guidance before uploading.',
       },
     ],
     relatedSlugs: ['amazon-india-products', 'blinkit-zepto-products', 'flipkart-meesho-sellers', 'jewellery-and-diamonds'],
