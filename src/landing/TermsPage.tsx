@@ -147,7 +147,7 @@ export const TermsPage: React.FC = () => {
           <section className="space-y-3">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">10. Termination</h2>
             <p>
-              You may stop using the Services or delete your account at any time. We may suspend or terminate your access if you violate these Terms, or discontinue the Services (or parts of them) at our discretion, with reasonable notice where practical.
+              You may stop using the Services at any time. To request account deletion, contact team@Zeperai.in; we will review the request and handle associated data in accordance with our Privacy Policy and applicable legal requirements. We may suspend or terminate your access if you violate these Terms, or discontinue the Services (or parts of them) at our discretion, with reasonable notice where practical.
             </p>
           </section>
 
