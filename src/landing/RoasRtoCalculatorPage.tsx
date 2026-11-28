@@ -94,7 +94,7 @@ export const RoasRtoCalculatorPage: React.FC = () => {
 
   return (
     <CalculatorLayout
-      seoTitle="Indian D2C Break-Even ROAS & RTO Calculator (2026) | ZeperAI"
+      seoTitle="Indian D2C Break-Even ROAS & RTO Calculator | ZeperAI"
       seoDescription="Calculate true break-even ROAS and maximum affordable CAC for Indian e-commerce. Factors in COD share, RTO return courier charges, payment gateway fees, and packaging loss."
       canonicalPath="/tools/roas-rto-calculator"
       toolName="D2C Break-Even ROAS & RTO Calculator"
