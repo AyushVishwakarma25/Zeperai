@@ -29,7 +29,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           </h1>
           <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500 border-t border-slate-100 pt-4">
             <div>
-              <span className="text-slate-400">Last Updated:</span> August 2026
+              <span className="text-slate-400">Last Updated:</span> November 2026
             </div>
             <div className="h-3 w-px bg-slate-200" />
             <div>
