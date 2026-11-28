@@ -188,7 +188,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     badge: 'Flipkart & Meesho Seller Image Preparation',
     tagline: 'Prepare clean product images for Flipkart and Meesho seller workflows. Review current category-specific requirements before uploading.',
     heroHeadline: 'Flipkart & Meesho Seller Studio Photo Cleaner',
-    heroSubheadline: 'Turn smartphone inventory photos into studio-quality white packshots that pass Flipkart QC checks on the first attempt.',
+    heroSubheadline: 'Turn smartphone inventory photos into clean white-background packshots for Flipkart seller workflows. Review the latest category requirements before uploading.',
     specs: {
       recommendedResolution: '1200 x 1200 px (Min 500 x 500 px)',
       aspectRatio: '1:1 Square (or 3:4 for vertical fashion)',
