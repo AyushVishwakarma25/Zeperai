@@ -64,7 +64,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       allowedFormats: 'JPEG (.jpg), PNG (.png), TIFF (.tif)',
       maxFileSize: '10 MB',
     },
-    guideOverview: 'Amazon India enforces strict automated vision algorithms on the MAIN hero image of every ASIN. Listings with off-white, cream, or shaded backgrounds suffer automated suppression or demotion in search rankings.',
+    guideOverview: 'Amazon product images should make the item easy to identify and inspect. Main-image and secondary-image requirements can differ, so check the latest Seller Central guidance for your product category.',
     guideSections: [
       {
         heading: '1. The Strict Amazon RGB (255, 255, 255) Rule',
@@ -77,7 +77,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       },
       {
         heading: '2. 85% Frame Occupancy Calculation',
-        content: 'Amazon policy dictates that the product must fill at least 85% of the image frame. Sellers often leave too much negative whitespace, causing the product to look minuscule on mobile screens. Conversely, cropping edges will cause immediate catalog rejection. Maintain a 7.5% balanced safety margin on all four sides.',
+        content: 'A common product-image recommendation is to make the item large enough to inspect while leaving a small margin around its edges. Avoid cropping the product and check the latest category-specific guidance before uploading.',
         bulletPoints: [
           'Ensure 2000x2000px resolution so Amazon 3x hover-zoom activates automatically.',
           'Avoid accessory props that are not included in the customer purchase box.',
@@ -126,7 +126,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     badge: '10-Minute Dark Store Catalog Standard',
     tagline: 'Maximize quick commerce tap-through rates with crystal-clear transparent and white packshots.',
     heroHeadline: 'Blinkit & Zepto Product Image Background Remover',
-    heroSubheadline: 'Quick commerce customers make buying decisions in under 3 seconds. Create crisp, high-contrast packshots for dark-store apps with instant transparent PNG exports.',
+    heroSubheadline: 'Product images in quick-commerce apps are often viewed at small sizes. Use clear framing and readable packaging details, then preview the result at thumbnail size.',
     specs: {
       recommendedResolution: '1000 x 1000 px or 1200 x 1200 px',
       aspectRatio: '1:1 Square',
@@ -169,7 +169,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       },
       {
         question: 'Can I batch-process multiple snack or beverage SKUs?',
-        answer: 'Yes! The tool runs directly in your browser with zero upload limits or server queues.',
+        answer: 'The tool processes images in your browser. Practical file-size and performance limits depend on your device and browser.',
       },
     ],
     relatedSlugs: ['swiggy-instamart-groceries', 'packaged-spices-and-masala', 'tea-and-coffee-packaging', 'amazon-india-products'],
@@ -198,7 +198,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       allowedFormats: 'JPEG / PNG',
       maxFileSize: '10 MB',
     },
-    guideOverview: 'Flipkart quality compliance (QC) automated bots reject thousands of seller listings weekly due to uneven background lighting, home shadows, and non-white backgrounds. Meesho resellers also see up to 3x higher orders with clean white packshots.',
+    guideOverview: 'Product images for Flipkart and Meesho should present the item clearly and consistently. Background, dimensions, and accepted formats can vary by category, so check the latest seller guidance before uploading.',
     guideSections: [
       {
         heading: '1. Passing Flipkart Automated Image QC',
@@ -393,7 +393,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       allowedFormats: 'JPEG / PNG',
       maxFileSize: '8 MB',
     },
-    guideOverview: 'Myntra has India’s highest fashion aesthetic standards. Uploading unedited warehouse shoots causes immediate batch rejection by catalog auditors.',
+    guideOverview: 'Fashion catalog images benefit from consistent framing, clear garment details, and uncluttered backgrounds. Check current partner guidance for dimensions and category-specific requirements.',
     guideSections: [
       {
         heading: '1. The Myntra 3:4 Vertical Framing Requirement',
