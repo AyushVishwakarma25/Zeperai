@@ -26,7 +26,7 @@ interface Props {
   user?: any;
   onDeductCredits?: (cost: number) => boolean;
   onRefundCredits?: (cost: number) => void;
-  // Optional pre-selected slug for SSR prerendering without useParams hook
+  // Optional pre-selected slug for SSR prerendering
   forcedSlug?: string;
 }
 
@@ -63,7 +63,7 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
     '@type': 'WebApplication',
     'name': `${niche.shortTitle} - ZeperAI`,
     'url': canonicalUrl,
-    'description': niche.metaDescription,
+    'description': seoDescription,
     'applicationCategory': 'MultimediaApplication',
     'operatingSystem': 'All (Web Browser, WebAssembly)',
     'browserRequirements': 'Requires JavaScript and WebAssembly support',
