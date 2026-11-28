@@ -210,7 +210,7 @@ export const LandingPage: React.FC = () => {
     <>
       <SEO
         title="ZeperAI Studio | AI Product Photos & Ads for D2C Brands"
-        description="Generate on-brand product photos, ads, and social content in seconds with ZeperAi Studio — the AI creative platform built for D2C and e-commerce brands."
+        description="Generate on-brand product photos, ad creatives, and social content with ZeperAI Studio, an AI creative platform for D2C and e-commerce brands."
         canonicalUrl="https://zeperai.in/"
       />
       <OrganizationSchema />
