@@ -35,6 +35,9 @@ export default defineConfig(({ mode }) => {
         }
       }
     ],
+    ssr: {
+      noExternal: ['react-router', 'react-router-dom'],
+    },
     server: {
       warmup: {
         clientFiles: [
