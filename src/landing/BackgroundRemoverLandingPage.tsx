@@ -63,7 +63,7 @@ export const BackgroundRemoverLandingPage: React.FC<Props> = ({ user, onDeductCr
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#C8CEFE] flex flex-col">
       <SEO 
-        title="AI Background Remover - Free Instant Background Removal | ZeperAi"
+        title="Free AI Background Remover for Product Photos | ZeperAI"
         description="Remove backgrounds from your product photos in seconds with high precision. Free transparent cutout tool for e-commerce and creative professionals."
         canonicalUrl="/tools/background-remover"
       />
@@ -133,10 +133,10 @@ export const BackgroundRemoverLandingPage: React.FC<Props> = ({ user, onDeductCr
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 text-center">
 
           {[
-            { value: '<2s', label: 'Average processing time' },
-            { value: '99.2%', label: 'Edge accuracy on hair & fur' },
-            { value: 'HD', label: 'Full resolution export' },
-            { value: '0', label: 'Signups needed for free tier' },
+            { value: 'In-browser', label: 'Standard free processing' },
+            { value: 'PNG', label: 'Transparent background export' },
+            { value: 'HD', label: 'Pro export option' },
+            { value: 'No signup', label: 'Try the free tier' },
           ].map((stat) => (
             <div key={stat.label}>
               <div className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-1">
