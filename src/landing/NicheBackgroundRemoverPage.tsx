@@ -249,7 +249,7 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
             <div className="mb-10 text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 text-stone-700 border border-stone-200 text-xs font-bold uppercase tracking-wider mb-3">
                 <FileCheck2 className="w-3.5 h-3.5" />
-                <span>Seller Masterclass</span>
+                <span>Image preparation guide</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold font-lora text-zinc-950 tracking-tight">
                 {niche.name}: Product Image Preparation Guide
@@ -287,7 +287,7 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
               <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2.5 text-rose-900 font-bold text-base sm:text-lg font-lora">
                   <AlertTriangle className="w-5 h-5 text-rose-600" />
-                  <span>Top 5 Reasons {niche.marketplace} Rejects Product Photos</span>
+                  <span>Common product-image issues to review</span>
                 </div>
                 <p className="text-xs sm:text-sm text-rose-800">
                   Before exporting, check for these common product-image issues:
@@ -316,7 +316,7 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
                 Turn your clean {niche.name.toLowerCase()} cutout into a luxury commercial ad
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto font-normal">
-                Don't settle for flat white packshots for your social media ads, banners, and secondary gallery photos. Place your cutout onto marble pedestals, festive Diwali sets, or professional model hands in 1 click.
+                Don't settle for flat white packshots for your social media ads, banners, and secondary gallery photos. Use your cutout in product scenes, seasonal sets, or model-led visuals with the Studio tools.
               </p>
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
