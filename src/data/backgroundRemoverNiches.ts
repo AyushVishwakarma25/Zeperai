@@ -79,7 +79,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
         heading: '2. 85% Frame Occupancy Calculation',
         content: 'A common product-image recommendation is to make the item large enough to inspect while leaving a small margin around its edges. Avoid cropping the product and check the latest category-specific guidance before uploading.',
         bulletPoints: [
-          'Ensure 2000x2000px resolution so Amazon 3x hover-zoom activates automatically.',
+          'Use a sufficiently large source image to keep product details clear when shoppers zoom in; check current Amazon image-size guidance.',
           'Avoid accessory props that are not included in the customer purchase box.',
           'Do not use mannequins or placeholder outlines unless categorized under specific apparel exemptions.',
         ],
@@ -248,7 +248,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     heroHeadline: 'Jewellery & Watch Transparent Background Tool',
     heroSubheadline: 'Eliminate velvet display props, ring holders, and dust. Keep every diamond facet, gold specular highlight, and sapphire glow intact.',
     specs: {
-      recommendedResolution: '2400 x 2400 px Ultra HD',
+      recommendedResolution: '2400 x 2400 px (suggested export)',
       aspectRatio: '1:1 Square',
       colorProfile: 'Display P3 or sRGB',
       backgroundRule: 'Transparent PNG or Studio White / Pure Black #000000',
@@ -985,7 +985,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     heroHeadline: 'Amazon FBA Main Hero Packshot Tool',
     heroSubheadline: 'Create a white-background product image and check the current Amazon image requirements for your category before uploading.',
     specs: {
-      recommendedResolution: '2000 x 2000 px (3x Hover Zoom)',
+      recommendedResolution: '2000 x 2000 px (suggested export)',
       aspectRatio: '1:1 Square',
       colorProfile: 'sRGB',
       backgroundRule: 'Use a white background when required for the main product image',
@@ -1442,7 +1442,7 @@ for (const n of ADDITIONAL_NICHES) {
       },
       {
         heading: '2. Professional 1-Click Studio Background Upgrade',
-        content: `While plain white is required for the main search hero image, secondary social and listing images convert 3x higher when placed in contextual lifestyle scenes. Use our 1-click studio generator to upgrade your transparent cutout into a 3D photoshoot.`,
+        content: `Use a white background for the main image when the marketplace requires it. Secondary images can show context, scale, or use cases. Open the Studio to place a cutout into a product scene.`,
       },
     ],
     rejectionChecklist: [
