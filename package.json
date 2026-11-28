@@ -60,12 +60,9 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "tsx": "^4.21.0"
+    "tsx": "^4.23.15"
   },
   "overrides": {
-    "zod": "$zod",
-    "tsx": {
-      "esbuild": "$esbuild"
-    }
+    "zod": "$zod"
   }
 }
