@@ -100,26 +100,15 @@ export const getBackgroundRemoverProductSchema = () => ({
   "image": [
     "https://www.zeperai.in/og-image.jpg"
   ],
-  "description": "High-precision AI background removal tool for e-commerce products, fashion models, and marketing assets. Instant transparent PNG download with zero halo artifacts.",
-  "sku": "ZEPER-BG-REMOVER",
-  "mpn": "ZEPER-TOOL-BG",
-  "brand": {
-    "@type": "Brand",
-    "name": "ZeperAi"
-  },
-  "category": "Software > Photo & Graphic Design Software",
+  "description": "Browser-based background removal for product photos and creative assets, with transparent PNG export.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web browser",
+  "url": "https://www.zeperai.in/tools/background-remover",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "INR",
-    "priceValidUntil": "2027-12-31",
-    "availability": "https://schema.org/InStock",
-    "itemCondition": "https://schema.org/NewCondition",
-    "url": "https://www.zeperai.in/tools/background-remover",
-    "seller": {
-      "@type": "Organization",
-      "name": "ZeperAi"
-    }
+    "url": "https://www.zeperai.in/tools/background-remover"
   }
 });
 
