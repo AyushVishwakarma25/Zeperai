@@ -64,7 +64,7 @@
   },
   "overrides": {
     "zod": "$zod",
-    "tsx@^4.21.0": {
+    "tsx": {
       "esbuild": "$esbuild"
     }
   }
