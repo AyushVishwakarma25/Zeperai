@@ -33,13 +33,8 @@ jobs:
       - name: Preview compatible npm audit fixes
         run: npm audit fix --dry-run --json > audit-fix-preview.json || true
 
-      - name: Summarize compatible fix preview
-        run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const report = JSON.parse(fs.readFileSync('audit-fix-preview.json', 'utf8'));
-          console.log(JSON.stringify({ added: report.added, removed: report.removed, changed: report.changed, audit: report.audit?.metadata?.vulnerabilities }, null, 2));
-          NODE
+      - name: Show compatible fix preview
+        run: sed -n '1,240p' audit-fix-preview.json
 
       - name: Run full dependency audit
         run: npm audit --json > audit-full.json || true
