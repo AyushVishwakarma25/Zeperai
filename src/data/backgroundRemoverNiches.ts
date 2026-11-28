@@ -119,7 +119,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     name: 'Blinkit & Zepto Products',
     shortTitle: 'Blinkit & Zepto Product Image Cleaner',
     metaTitle: 'Blinkit & Zepto Background Remover | Free PNG',
-    metaDescription: 'Clean product photo backgrounds for Blinkit, Zepto, and quick-commerce dark stores. Instant transparent PNG and white cutouts for snacks, beverages, and groceries.',
+    metaDescription: 'Clean product photo backgrounds for Blinkit, Zepto, and quick-commerce dark stores. Export transparent PNG and white-background images for snacks, beverages, and groceries.',
     targetKeywords: ['Blinkit product photo maker', 'Zepto product image size', 'quick commerce white background', 'instant grocery transparent PNG'],
     marketplace: 'Blinkit & Zepto Quick Commerce',
     category: 'FMCG & Quick Commerce',
