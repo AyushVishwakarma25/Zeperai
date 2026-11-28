@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { 
   BACKGROUND_REMOVER_NICHES, 
   ALL_NICHE_SLUGS,
@@ -42,7 +42,8 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
   if (rawSlug.startsWith('remove-background-for-')) {
     rawSlug = rawSlug.replace(/^remove-background-for-/, '');
   }
-  const niche: BackgroundRemoverNiche = BACKGROUND_REMOVER_NICHES[rawSlug] || BACKGROUND_REMOVER_NICHES['amazon-india-products'];
+  const niche: BackgroundRemoverNiche | undefined = BACKGROUND_REMOVER_NICHES[rawSlug];
+  if (!niche) return <Navigate to="/tools" replace />;
 
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -66,13 +67,6 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
       '@type': 'Offer',
       'price': '0',
       'priceCurrency': 'INR',
-    },
-    'aggregateRating': {
-      '@type': 'AggregateRating',
-      'ratingValue': '4.9',
-      'ratingCount': '1420',
-      'bestRating': '5',
-      'worstRating': '1',
     },
   };
 
