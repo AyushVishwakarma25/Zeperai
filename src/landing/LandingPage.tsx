@@ -242,7 +242,7 @@ export const LandingPage: React.FC = () => {
                   <span className="text-zinc-600 font-black">•</span>
                   <span className="text-zinc-100 font-bold">Built for D2C and e-commerce teams</span>
                   <span className="text-zinc-600 font-black">•</span>
-                  <span className="text-zinc-200">Commercial Rights Included</span>
+                  <span className="text-zinc-200">Commercial Usage on Eligible Plans</span>
                   <span className="text-zinc-600 font-black">•</span>
                   <span className="text-zinc-200">Browser-Based Background Removal</span>
                   <span className="text-zinc-600 font-black">•</span>
