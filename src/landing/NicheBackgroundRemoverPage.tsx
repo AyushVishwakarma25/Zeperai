@@ -38,18 +38,18 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
 }) => {
   const params = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  let rawSlug = forcedSlug || params.slug || 'amazon-india-products';
-  if (rawSlug.startsWith('remove-background-for-')) {
-    rawSlug = rawSlug.replace(/^remove-background-for-/, '');
-  }
-  const niche: BackgroundRemoverNiche | undefined = BACKGROUND_REMOVER_NICHES[rawSlug];
-  if (!niche) return <Navigate to="/tools" replace />;
-
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
+
+  let rawSlug = forcedSlug || params.slug || '';
+  if (rawSlug.startsWith('remove-background-for-')) {
+    rawSlug = rawSlug.replace(/^remove-background-for-/, '');
+  }
+  const niche: BackgroundRemoverNiche | undefined = BACKGROUND_REMOVER_NICHES[rawSlug];
+  if (!niche) return <Navigate to="/tools" replace />;
 
   const canonicalUrl = `https://www.zeperai.in/tools/remove-background-for-${niche.slug}`;
   const seoTitle = `${niche.shortTitle} | ZeperAI`;
