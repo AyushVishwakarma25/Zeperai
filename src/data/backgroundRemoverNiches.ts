@@ -86,7 +86,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       },
       {
         heading: '3. Shadows, Reflections & Ground Contact',
-        content: 'While pure white backgrounds are mandatory, natural subtle contact shadows directly underneath the base of the product are permitted and recommended to prevent products from looking artificially "floating". Saturated, colored, or dramatic artificial drop shadows are strictly prohibited.',
+        content: 'Use a clean background and natural-looking lighting. Avoid decorative elements that obscure the item or make the main product image harder to assess. Check the current rules for your category.',
       },
     ],
     rejectionChecklist: [
@@ -204,14 +204,14 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
         heading: '1. Passing Flipkart Automated Image QC',
         content: 'Flipkart automated listing QC scans the background RGB values at 12 distinct edge points. If shadow spill or non-white color is detected, the catalog status is marked "Rejected: Background Not Clean White".',
         bulletPoints: [
-          'Guaranteed RGB (255,255,255) eliminates the dreaded "QC Image Ineligible" error.',
+          'Use a clean white background when the current listing requirements call for one.',
           'Review product colors, patterns, and fabric details after processing.',
           'Supports both square 1:1 and vertical fashion catalog orientations.',
         ],
       },
       {
         heading: '2. The Meesho Reseller Conversion Secret',
-        content: 'Meesho buyers browse rapidly on budget smartphones. Clean white backgrounds highlight the product value, giving home-run brands an immediate edge over amateur snapshots with bedsheets or tiles in the background.',
+        content: 'A simple, uncluttered background helps shoppers focus on the product rather than its surroundings.',
       },
     ],
     rejectionChecklist: [
@@ -376,7 +376,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     name: 'Myntra Fashion Catalog',
     shortTitle: 'Myntra Studio Photo Cleaner',
     metaTitle: 'Myntra Fashion Background Remover | ZeperAI',
-    metaDescription: 'Format model photos and flat-lays to Myntra seller guidelines. Pure white and neutral grey studio backgrounds with precise 3:4 aspect ratio compliance.',
+    metaDescription: 'Prepare model photos and flat-lays for Myntra catalog workflows. Create clean white or neutral backgrounds and check image proportions against current seller guidance.',
     targetKeywords: ['Myntra seller image guidelines', 'Myntra fashion photo editor', '3:4 portrait background remover', 'apparel white background Myntra'],
     marketplace: 'Myntra Studio & Marketplace',
     category: 'Fashion & Apparel',
