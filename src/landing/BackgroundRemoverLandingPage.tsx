@@ -64,7 +64,7 @@ export const BackgroundRemoverLandingPage: React.FC<Props> = ({ user, onDeductCr
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#C8CEFE] flex flex-col">
       <SEO 
         title="Free AI Background Remover for Product Photos | ZeperAI"
-        description="Remove backgrounds from your product photos in seconds with high precision. Free transparent cutout tool for e-commerce and creative professionals."
+        description="Remove backgrounds from product photos in your browser and export transparent PNG cutouts for e-commerce and creative workflows."
         canonicalUrl="/tools/background-remover"
       />
       <BackgroundRemoverProductSchema />
