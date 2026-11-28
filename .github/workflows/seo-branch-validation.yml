@@ -46,6 +46,12 @@ jobs:
       - name: Clean install dependencies
         run: npm ci
 
+      - name: Dependency security gate
+        run: npm audit --audit-level=low
+
+      - name: Campaign regression tests
+        run: npm run test:campaign
+
       - name: TypeScript validation
         run: npm run lint
 
