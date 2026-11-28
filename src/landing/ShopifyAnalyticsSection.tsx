@@ -269,9 +269,9 @@ export const ShopifyAnalyticsSection: React.FC = () => {
                   <BarChart3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-xs sm:text-sm font-bold text-zinc-900 uppercase tracking-tight font-manrope truncate">Active Analytics Report</h3>
+                  <h3 className="text-xs sm:text-sm font-bold text-zinc-900 uppercase tracking-tight font-manrope truncate">Sample Analytics Preview</h3>
                   <p className="text-[10px] sm:text-[11px] text-stone-500 font-medium truncate">
-                    Parsed 1,248 Orders · Updated today
+                    Illustrative sample data · Not connected to a store
                   </p>
                 </div>
               </div>
@@ -279,7 +279,7 @@ export const ShopifyAnalyticsSection: React.FC = () => {
               <div className="flex items-center gap-1.5 shrink-0">
                 <span className="text-[10px] sm:text-[11px] font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-stone-100 text-stone-700 border border-stone-200 font-medium flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Loaded
+                  Sample
                 </span>
               </div>
             </div>
@@ -295,7 +295,7 @@ export const ShopifyAnalyticsSection: React.FC = () => {
                       <UploadCloud className="w-5 h-5 sm:w-7 sm:h-7" />
                     </div>
                     <div>
-                      <h4 className="text-sm sm:text-base font-bold text-zinc-900">Drop your Shopify CSV reports here</h4>
+                      <h4 className="text-sm sm:text-base font-bold text-zinc-900">Example: upload a Shopify CSV</h4>
                       <p className="text-[11px] sm:text-xs text-stone-500 font-normal mt-0.5 sm:mt-1 max-w-sm mx-auto">
                         Integrate raw export sales trends, bestsellers lists, or orders logs.
                       </p>
@@ -312,7 +312,7 @@ export const ShopifyAnalyticsSection: React.FC = () => {
                       onClick={() => setActiveStep(1)}
                       className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs rounded-xl transition-all shadow-2xs cursor-pointer active:scale-98"
                     >
-                      <span>Analyze Store Metrics</span>
+                      <span>View Sample Analysis</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -323,7 +323,7 @@ export const ShopifyAnalyticsSection: React.FC = () => {
                         <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[11px] sm:text-xs font-bold text-zinc-900 truncate">Parsing 1,248 Orders &amp; SKUs</div>
+                        <div className="text-[11px] sm:text-xs font-bold text-zinc-900 truncate">Sample analysis · Example dataset</div>
                         <div className="text-[10px] sm:text-[11px] text-stone-500 font-normal truncate">Zero passwords or API keys needed</div>
                       </div>
                     </div>
