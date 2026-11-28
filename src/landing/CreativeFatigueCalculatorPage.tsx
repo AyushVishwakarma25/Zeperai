@@ -71,7 +71,7 @@ export const CreativeFatigueCalculatorPage: React.FC = () => {
 
   return (
     <CalculatorLayout
-      seoTitle="Meta Ad Creative Fatigue Simulator & Velocity Calculator | ZeperAI"
+      seoTitle="Meta Ad Creative Fatigue Simulator | ZeperAI"
       seoDescription="Simulate Meta ad creative fatigue, CPM inflation, and impression saturation. Calculate exact creative refresh cadence and weekly variations needed to sustain high ROAS."
       canonicalPath="/tools/meta-creative-fatigue"
       toolName="Meta Ad Creative Fatigue Simulator"
