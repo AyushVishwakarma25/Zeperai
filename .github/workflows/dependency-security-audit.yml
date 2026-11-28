@@ -30,12 +30,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Preview compatible npm audit fixes
-        run: npm audit fix --dry-run --json > audit-fix-preview.json || true
-
-      - name: Show compatible fix preview
-        run: sed -n '1,240p' audit-fix-preview.json
-
       - name: Run full dependency audit
         run: npm audit --json > audit-full.json || true
 
@@ -74,5 +68,4 @@ jobs:
           path: |
             audit-full.json
             audit-production.json
-            audit-fix-preview.json
           retention-days: 7
