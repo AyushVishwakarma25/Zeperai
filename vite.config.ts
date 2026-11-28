@@ -73,8 +73,6 @@ export default defineConfig(({ mode }) => {
       ],
       alias: {
         'react-router-dom': path.resolve(__dirname, 'node_modules/react-router/dist/production/index.mjs'),
-        'react': path.resolve(__dirname, 'node_modules/react'),
-        'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
       },
     },
     optimizeDeps: {
