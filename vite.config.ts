@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
       }
     ],
     ssr: {
-      noExternal: ['react-router'],
+      noExternal: ['react-router', 'react-router-dom'],
       resolve: {
         conditions: ['module', 'node', 'module-sync', 'development|production'],
       },
