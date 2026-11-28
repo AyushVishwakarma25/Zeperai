@@ -1,5 +1,6 @@
 
 import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import type { GenerateImageParams, GeneratedImage, EditImageParams, BrandKit, ShopifyAnalysisResult, GenerateCaptionParams } from './types.js';
 import { editImage, generateCaption, removeBackground, removeBackgroundPro } from './services/geminiService.js';
 import { userService, UserProfileData } from './services/userService.js';
@@ -481,9 +482,12 @@ const AppInternal: React.FC = () => {
     return '/dashboard';
   };
 
-  const authenticatedAppElement = !user ? (
-    <Navigate to={`/login?returnTo=${encodeURIComponent(location.pathname + location.search)}`} replace />
-  ) : (
+  const authenticatedAppElement = (
+    <>
+      <Helmet><meta name="robots" content="noindex,nofollow" /></Helmet>
+      {!user ? (
+        <Navigate to={`/login?returnTo=${encodeURIComponent(location.pathname + location.search)}`} replace />
+      ) : (
     <>
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
       
@@ -644,6 +648,8 @@ const AppInternal: React.FC = () => {
           onOpenPricingModal={modals.openPricing}
       />
     </>
+      )}
+    </>
   );
 
   return (
@@ -679,19 +685,19 @@ const AppInternal: React.FC = () => {
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/blog" element={<Navigate to="/" replace />} />
       <Route path="/blog/*" element={<Navigate to="/" replace />} />
-      <Route path="/login" element={!user ? <LoginPage onLoginSuccess={(session) => setUserProfile(session.user)} /> : <Navigate to={getReturnPath()} replace />} />
-      <Route path="/signup" element={!user ? <SignupPage onLoginSuccess={(session) => setUserProfile(session.user)} /> : <Navigate to={getReturnPath()} replace />} />
+      <Route path="/login" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet>{!user ? <LoginPage onLoginSuccess={(session) => setUserProfile(session.user)} /> : <Navigate to={getReturnPath()} replace />}</>} />
+      <Route path="/signup" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet>{!user ? <SignupPage onLoginSuccess={(session) => setUserProfile(session.user)} /> : <Navigate to={getReturnPath()} replace />}</>} />
       <Route path="/dashboard" element={authenticatedAppElement} />
       <Route path="/campaign-studio" element={authenticatedAppElement} />
       <Route path="/campaigns" element={authenticatedAppElement} />
       <Route path="/campaigns/*" element={authenticatedAppElement} />
-      <Route path="/admin-login" element={<AdminLoginPage />} />
-      <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/admin-portal" element={<AdminDashboard />} />
-      <Route path="/admin/portal" element={<AdminDashboard />} />
-      <Route path="/admin/dashboard" element={<AdminDashboard />} />
-      <Route path="/admin-dashboard" element={<AdminDashboard />} />
-      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/admin-login" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet><AdminLoginPage /></>} />
+      <Route path="/admin/login" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet><AdminLoginPage /></>} />
+      <Route path="/admin-portal" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet><AdminDashboard /></>} />
+      <Route path="/admin/portal" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet><AdminDashboard /></>} />
+      <Route path="/admin/dashboard" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet><AdminDashboard /></>} />
+      <Route path="/admin-dashboard" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet><AdminDashboard /></>} />
+      <Route path="/admin" element={<><Helmet><meta name="robots" content="noindex,nofollow" /></Helmet><AdminDashboard /></>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
     </React.Suspense>
