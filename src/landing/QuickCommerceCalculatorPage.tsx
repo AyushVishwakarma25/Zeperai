@@ -115,7 +115,7 @@ export const QuickCommerceCalculatorPage: React.FC = () => {
 
   return (
     <CalculatorLayout
-      seoTitle="Quick-Commerce Margin & Dark-Store Calculator (Blinkit, Zepto, Instamart) | ZeperAI"
+      seoTitle="Blinkit & Zepto Margin Calculator | ZeperAI"
       seoDescription="Calculate true unit economics, CM1, CM2, trade margins, and dark-store commission deductions for Blinkit, Zepto, and Swiggy Instamart sellers."
       canonicalPath="/tools/quick-commerce-margin-calculator"
       toolName="Quick-Commerce Margin Calculator"
