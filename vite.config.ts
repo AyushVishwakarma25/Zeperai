@@ -83,7 +83,11 @@ export default defineConfig(({ mode }) => {
         'App.tsx',
         'components/**/*.{ts,tsx,js,jsx}',
         'src/**/*.{ts,tsx,js,jsx}',
+        // Keep server-only modules out of the browser dependency scan. They load native addons.
+        '!src/campaignStudio/server/**/*',
       ],
+      // Native addons are runtime server dependencies and must never enter Vite's optimizer bundle.
+      exclude: ['@resvg/resvg-js', 'sharp'],
       include: [
         'react',
         'react-dom',
