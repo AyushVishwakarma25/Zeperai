@@ -1,0 +1,55 @@
+name: SEO branch validation
+
+on:
+  push:
+    branches:
+      - fix/seo-live-audit-2026-11
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript validation
+        run: npm run lint
+
+      - name: Production build and prerender
+        run: npm run build
+
+      - name: Validate sitemap and prerendered pages
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+          const urls = [...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((m) => m[1]);
+          if (urls.length !== 63) throw new Error(`Expected 63 sitemap URLs, got ${urls.length}`);
+          if (urls.some((url) => /\\.(json|txt)$/.test(new URL(url).pathname))) {
+            throw new Error('Sitemap contains a non-HTML resource');
+          }
+          const missing = urls.filter((url) => {
+            const pathname = new URL(url).pathname;
+            const file = pathname === '/'
+              ? path.join('dist', 'index.html')
+              : path.join('dist', pathname.replace(/^\\//, ''), 'index.html');
+            return !fs.existsSync(file);
+          });
+          if (missing.length) throw new Error(`Missing prerendered pages: ${missing.join(', ')}`);
+          if (!fs.existsSync('dist/404.html')) throw new Error('Custom 404.html was not copied to dist');
+          console.log(`Validated ${urls.length} sitemap URLs and custom 404 page.`);
+          NODE
