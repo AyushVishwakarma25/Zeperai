@@ -28,8 +28,10 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Regenerate and install dependency lock
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Regenerate lockfile and apply compatible security fixes
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
 
       - name: Commit lockfile sync if needed
         run: |
