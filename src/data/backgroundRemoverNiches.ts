@@ -68,11 +68,11 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     guideSections: [
       {
         heading: '1. The Strict Amazon RGB (255, 255, 255) Rule',
-        content: 'Amazon algorithms inspect the four corners and surrounding perimeter of your primary image. If any background pixel deviates from pure white (RGB 255, 255, 255) — even by a micro-shade such as RGB (254, 254, 250) — the system flags the listing for poor contrast or suppression. Our tool guarantees true RGB 255 across every single perimeter pixel.',
+        content: 'For a clean main product image, use an even background and keep the product edges visible. Export a white-background version when required by current listing rules, then inspect the result at full size before uploading.',
         bulletPoints: [
           'Background color must be Hex #FFFFFF (RGB 255,255,255). Off-white or tinted backgrounds are disallowed on MAIN image.',
           'No watermarks, logos, brand badges, or promotional text ("Offer", "Sale", "BOGO") allowed on the hero shot.',
-          'The entire physical item must be in full view with zero parts cropped out.',
+          'Keep the complete product visible and avoid cropping important details.',
         ],
       },
       {
@@ -99,7 +99,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     faqs: [
       {
         question: 'Does Amazon India require pure white background on all secondary images?',
-        answer: 'No. Pure white background (RGB 255, 255, 255) is strictly enforced only on the MAIN (first) hero image. Secondary images can showcase lifestyle settings, infographics, packaging dimensions, and in-use demonstrations.',
+        answer: 'Main-image and secondary-image rules can differ by category. Review the current Seller Central guidance before preparing a listing.',
       },
       {
         question: 'How do I download the pure white version vs transparent version?',
@@ -107,7 +107,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
       },
       {
         question: 'Will this tool blur delicate product edges like bottles or apparel threads?',
-        answer: 'No. Our in-browser WebAssembly model performs sub-pixel alpha matting, preserving intricate edges, reflections, transparent plastics, and textile fringes without halo artifacts.',
+        answer: 'Results depend on the source image, edge complexity, and device. Preview the cutout and refine it before using it in a product listing.',
       },
     ],
     relatedSlugs: ['flipkart-meesho-sellers', 'blinkit-zepto-products', 'amazon-fba-hero-images', 'packaged-spices-and-masala'],
@@ -205,7 +205,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
         content: 'Flipkart automated listing QC scans the background RGB values at 12 distinct edge points. If shadow spill or non-white color is detected, the catalog status is marked "Rejected: Background Not Clean White".',
         bulletPoints: [
           'Guaranteed RGB (255,255,255) eliminates the dreaded "QC Image Ineligible" error.',
-          'Zero distortion of product colors or fabric prints.',
+          'Review product colors, patterns, and fabric details after processing.',
           'Supports both square 1:1 and vertical fashion catalog orientations.',
         ],
       },
@@ -223,7 +223,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     faqs: [
       {
         question: 'Can I use this for Meesho sarees and kurtis?',
-        answer: 'Yes! Our tool cleanly separates intricate garment hemlines, dupatta folds, and laces while placing them onto a flawless white canvas.',
+        answer: 'The tool can help isolate garments from their background. Review fine edges, folds, lace, and fabric details before exporting.',
       },
       {
         question: 'Will this resize my image to Flipkart specs?',
