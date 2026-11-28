@@ -37,6 +37,7 @@ export default defineConfig(({ mode }) => {
     ],
     // Prefer ESM exports for React Router v7 during server-side prerendering.
     ssr: {
+      external: ['@resvg/resvg-js', 'sharp'],
       noExternal: ['react-router', 'react-router-dom'],
       resolve: {
         conditions: ['module', 'import', 'node', 'module-sync', 'development|production'],
