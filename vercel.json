@@ -6,17 +6,6 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "zeperai.in"
-        }
-      ],
-      "destination": "https://www.zeperai.in/:path*",
-      "permanent": true
-    },
-    {
       "source": "/roas-rto-calculator",
       "destination": "https://www.zeperai.in/tools/roas-rto-calculator",
       "permanent": true
@@ -334,6 +323,17 @@
     {
       "source": "/blog/:path*",
       "destination": "https://www.zeperai.in/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "zeperai.in"
+        }
+      ],
+      "destination": "https://www.zeperai.in/:path*",
       "permanent": true
     }
   ],
