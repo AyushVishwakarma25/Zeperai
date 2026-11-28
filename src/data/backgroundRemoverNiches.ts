@@ -641,7 +641,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     slug: 'ayurvedic-supplements',
     name: 'Ayurvedic Supplements',
     shortTitle: 'Ayurvedic Product Background Cleaner',
-    metaDescription: 'Remove backgrounds from herbal jars, capsule bottles, and ayurvedic oil packaging. Check each marketplace's current image requirements before uploading.',
+    metaDescription: 'Remove backgrounds from herbal jars, capsule bottles, and ayurvedic oil packaging. Check each marketplace’s current image requirements before uploading.',
     targetKeywords: ['ayurvedic bottle background remover', 'herbal medicine photo clean', 'supplement bottle white background', 'Tata 1mg product photo'],
     marketplace: 'Tata 1mg, Apollo, Amazon, Flipkart',
     category: 'Beauty & Personal Care',
@@ -942,7 +942,7 @@ export const BACKGROUND_REMOVER_NICHES: Record<string, BackgroundRemoverNiche> =
     faqs: [
       {
         question: 'Can I prepare images for a FirstCry catalog?',
-        answer: 'You can export a white-background image, but check FirstCry's current seller requirements for accepted formats and dimensions.',
+        answer: 'You can export a white-background image, but check FirstCry’s current seller requirements for accepted formats and dimensions.',
       },
     ],
     relatedSlugs: ['cosmetics-and-skincare', 'amazon-india-products', 'flipkart-meesho-sellers', 'packaged-spices-and-masala'],
