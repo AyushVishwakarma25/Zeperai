@@ -52,6 +52,10 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
   };
 
   const canonicalUrl = `https://www.zeperai.in/tools/remove-background-for-${niche.slug}`;
+  const seoTitle = `${niche.shortTitle} | ZeperAI`;
+  const seoDescription = niche.metaDescription.length > 155
+    ? `${niche.metaDescription.slice(0, 152).replace(/\s+\S*$/, '').trimEnd()}…`
+    : niche.metaDescription;
 
   // JSON-LD Schemas
   const softwareAppSchema = {
@@ -127,8 +131,8 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
   return (
     <>
       <SEO
-        title={niche.metaTitle}
-        description={niche.metaDescription}
+        title={seoTitle}
+        description={seoDescription}
         canonicalUrl={canonicalUrl}
         schema={[softwareAppSchema, breadcrumbSchema, faqPageSchema]}
       />
