@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { Request as VercelRequest, Response as VercelResponse } from 'express';
 import { resolveTaxBreakdown, isPlaceOfSupplyIntraState, DEFAULT_GST_RATE_PERCENT, DEFAULT_SAC_CODE, DEFAULT_SUPPLIER_STATE, DEFAULT_SUPPLIER_GSTIN } from '../../utils/taxCalculator.js';
 import { findPlanById } from '../../config/pricingCatalog.js';
 
