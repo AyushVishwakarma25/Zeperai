@@ -71,7 +71,7 @@ export default defineConfig(({ mode }) => {
         'react-router-dom',
       ],
       alias: {
-        'react-router-dom': 'react-router',
+        'react-router-dom': path.resolve(__dirname, 'node_modules/react-router'),
         'react': path.resolve(__dirname, 'node_modules/react'),
         'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
       },
