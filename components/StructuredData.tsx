@@ -21,13 +21,6 @@ export const getGoogleProductSchema = () => ({
     "name": "ZeperAi"
   },
   "category": "Software > Multimedia & Graphic Design Software",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "248",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
   "offers": {
     "@type": "AggregateOffer",
     "url": "https://www.zeperai.in/pricing",
@@ -102,7 +95,7 @@ export const getGoogleProductSchema = () => ({
  */
 export const getBackgroundRemoverProductSchema = () => ({
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "SoftwareApplication",
   "name": "ZeperAi Instant Background Remover Pro",
   "image": [
     "https://www.zeperai.in/og-image.jpg"
@@ -115,13 +108,6 @@ export const getBackgroundRemoverProductSchema = () => ({
     "name": "ZeperAi"
   },
   "category": "Software > Photo & Graphic Design Software",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "192",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -180,13 +166,6 @@ export const getPricingProductsSchema = () => [
     "description": "300 monthly credits, all flagship models unlocked, priority generation speed, high resolution exports, and commercial usage.",
     "sku": "ZEPER-PLAN-PRO",
     "brand": { "@type": "Brand", "name": "ZeperAi" },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "145",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "offers": {
       "@type": "Offer",
       "price": "1999",
