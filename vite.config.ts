@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
       }
     ],
     ssr: {
-      noExternal: ['react-router', 'react-router-dom'],
+      noExternal: ['react-router'],
       resolve: {
         conditions: ['module', 'node', 'module-sync', 'development|production'],
       },
@@ -71,6 +71,7 @@ export default defineConfig(({ mode }) => {
         'react-router-dom',
       ],
       alias: {
+        'react-router-dom': 'react-router',
         'react': path.resolve(__dirname, 'node_modules/react'),
         'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
       },
@@ -90,7 +91,6 @@ export default defineConfig(({ mode }) => {
         'react/jsx-runtime',
         'react/jsx-dev-runtime',
         'react-router',
-        'react-router-dom',
         'react-helmet-async',
         'framer-motion',
         'lucide-react',
