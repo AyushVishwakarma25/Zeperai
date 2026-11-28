@@ -16,7 +16,7 @@ import { BounceCardsSection } from './BounceCardsSection.js';
 import { Footer } from './Footer.js';
 import { Hero } from './components/Hero.js';
 import { SEO } from '../../components/SEO.js';
-import { ProductSchema, OrganizationSchema, SoftwareAppSchema, FAQSchema } from '../../components/StructuredData.js';
+import { OrganizationSchema, SoftwareAppSchema, FAQSchema } from '../../components/StructuredData.js';
 
 interface FeatureCardProps {
   title: string;
@@ -209,11 +209,10 @@ export const LandingPage: React.FC = () => {
   return (
     <>
       <SEO
-        title="ZeperAi Studio | AI Creative Platform for D2C & E-commerce Brands"
+        title="ZeperAI Studio | AI Product Photos & Ads for D2C Brands"
         description="Generate on-brand product photos, ads, and social content in seconds with ZeperAi Studio — the AI creative platform built for D2C and e-commerce brands."
         canonicalUrl="https://zeperai.in/"
       />
-      <ProductSchema />
       <OrganizationSchema />
       <SoftwareAppSchema />
       <FAQSchema />
