@@ -55,16 +55,16 @@ jobs:
           import fs from 'node:fs';
           import path from 'node:path';
           const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
-          const urls = [...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((m) => m[1]);
+          const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
           if (urls.length !== 63) throw new Error(`Expected 63 sitemap URLs, got ${urls.length}`);
-          if (urls.some((url) => /\\.(json|txt)$/.test(new URL(url).pathname))) {
+          if (urls.some((url) => /\.(json|txt)$/.test(new URL(url).pathname))) {
             throw new Error('Sitemap contains a non-HTML resource');
           }
           const missing = urls.filter((url) => {
             const pathname = new URL(url).pathname;
             const file = pathname === '/'
               ? path.join('dist', 'index.html')
-              : path.join('dist', pathname.replace(/^\\//, ''), 'index.html');
+              : path.join('dist', pathname.replace(/^\//, ''), 'index.html');
             return !fs.existsSync(file);
           });
           if (missing.length) throw new Error(`Missing prerendered pages: ${missing.join(', ')}`);
