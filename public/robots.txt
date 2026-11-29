@@ -11,13 +11,6 @@ Allow: /cookies
 Allow: /llms.txt
 Allow: /ai-catalog.json
 Allow: /.well-known/
-Disallow: /dashboard
 Disallow: /api/
-Disallow: /admin
-Disallow: /admin-login
-Disallow: /admin/login
-Disallow: /admin-portal
-Disallow: /admin/portal
-Disallow: /admin-dashboard
 
 Sitemap: https://www.zeperai.in/sitemap.xml

@@ -29,7 +29,8 @@ const vite = await createServer({
   root: __dirname,
   server: { middlewareMode: true, hmr: false, ws: false },
   appType: 'custom',
-  configFile: false,
+  configFile: path.join(__dirname, 'vite.config.ts'),
+  mode: 'production',
 });
 
 let ok = 0;

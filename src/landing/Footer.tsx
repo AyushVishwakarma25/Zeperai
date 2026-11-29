@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
             <BrandLogo variant="full" color="white" className="w-32 md:w-36 h-auto" />
           </div>
           <p className="text-xs sm:text-sm max-w-sm mb-5 text-zinc-400 font-normal leading-relaxed">
-            ZeperAI is the AI creative platform for D2C brands and e-commerce leaders. Instantly generate high-converting ad creatives, product visuals, and campaigns that drive real ROAS.
+            ZeperAI brings product visuals, ad concepts, and campaign tools together for D2C brands and e-commerce teams.
           </p>
           <div className="flex gap-2.5">
             <a 

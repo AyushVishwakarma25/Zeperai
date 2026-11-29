@@ -6,6 +6,286 @@
   },
   "redirects": [
     {
+      "source": "/roas-rto-calculator",
+      "destination": "https://www.zeperai.in/tools/roas-rto-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/meta-creative-fatigue",
+      "destination": "https://www.zeperai.in/tools/meta-creative-fatigue",
+      "permanent": true
+    },
+    {
+      "source": "/quick-commerce-margin-calculator",
+      "destination": "https://www.zeperai.in/tools/quick-commerce-margin-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/local-seo-audit",
+      "destination": "https://www.zeperai.in/tools",
+      "permanent": true
+    },
+    {
+      "source": "/local-seo-audit",
+      "destination": "https://www.zeperai.in/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/amazon-india-products",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-amazon-india-products",
+      "permanent": true
+    },
+    {
+      "source": "/tools/blinkit-zepto-products",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-blinkit-zepto-products",
+      "permanent": true
+    },
+    {
+      "source": "/tools/flipkart-meesho-sellers",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-flipkart-meesho-sellers",
+      "permanent": true
+    },
+    {
+      "source": "/tools/jewellery-and-diamonds",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-jewellery-and-diamonds",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gold-and-silver-ornaments",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-gold-and-silver-ornaments",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sarees-and-ethnic-wear",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-sarees-and-ethnic-wear",
+      "permanent": true
+    },
+    {
+      "source": "/tools/myntra-fashion-catalog",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-myntra-fashion-catalog",
+      "permanent": true
+    },
+    {
+      "source": "/tools/footwear-and-sneakers",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-footwear-and-sneakers",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cosmetics-and-skincare",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-cosmetics-and-skincare",
+      "permanent": true
+    },
+    {
+      "source": "/tools/nykaa-purplle-cosmetics",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-nykaa-purplle-cosmetics",
+      "permanent": true
+    },
+    {
+      "source": "/tools/swiggy-instamart-groceries",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-swiggy-instamart-groceries",
+      "permanent": true
+    },
+    {
+      "source": "/tools/packaged-spices-and-masala",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-packaged-spices-and-masala",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tea-and-coffee-packaging",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-tea-and-coffee-packaging",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ayurvedic-supplements",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-ayurvedic-supplements",
+      "permanent": true
+    },
+    {
+      "source": "/tools/handbags-and-leather-goods",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-handbags-and-leather-goods",
+      "permanent": true
+    },
+    {
+      "source": "/tools/watches-and-smartwatches",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-watches-and-smartwatches",
+      "permanent": true
+    },
+    {
+      "source": "/tools/electronics-and-cables",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-electronics-and-cables",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mobile-cases-and-covers",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-mobile-cases-and-covers",
+      "permanent": true
+    },
+    {
+      "source": "/tools/home-decor-and-handicrafts",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-home-decor-and-handicrafts",
+      "permanent": true
+    },
+    {
+      "source": "/tools/kitchenware-and-cookware",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-kitchenware-and-cookware",
+      "permanent": true
+    },
+    {
+      "source": "/tools/toys-and-baby-products",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-toys-and-baby-products",
+      "permanent": true
+    },
+    {
+      "source": "/tools/amazon-fba-hero-images",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-amazon-fba-hero-images",
+      "permanent": true
+    },
+    {
+      "source": "/tools/jiomart-kirana-products",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-jiomart-kirana-products",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tata-1mg-pharma-products",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-tata-1mg-pharma-products",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ajio-footwear-apparel",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-ajio-footwear-apparel",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sunglasses-and-eyewear",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-sunglasses-and-eyewear",
+      "permanent": true
+    },
+    {
+      "source": "/tools/dry-fruits-and-nuts",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-dry-fruits-and-nuts",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pooja-items-and-incense",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-pooja-items-and-incense",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ceramic-pottery-and-planters",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-ceramic-pottery-and-planters",
+      "permanent": true
+    },
+    {
+      "source": "/tools/stationery-and-office-supplies",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-stationery-and-office-supplies",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bedding-and-curtains",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-bedding-and-curtains",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sports-gear-and-fitness-equipment",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-sports-gear-and-fitness-equipment",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pet-food-and-accessories",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-pet-food-and-accessories",
+      "permanent": true
+    },
+    {
+      "source": "/tools/indian-sweets-and-mithai",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-indian-sweets-and-mithai",
+      "permanent": true
+    },
+    {
+      "source": "/tools/lighting-and-chandeliers",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-lighting-and-chandeliers",
+      "permanent": true
+    },
+    {
+      "source": "/tools/luggage-and-travel-bags",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-luggage-and-travel-bags",
+      "permanent": true
+    },
+    {
+      "source": "/tools/water-bottles-and-flasks",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-water-bottles-and-flasks",
+      "permanent": true
+    },
+    {
+      "source": "/tools/perfumes-and-fragrances",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-perfumes-and-fragrances",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mens-grooming-and-beard-oils",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-mens-grooming-and-beard-oils",
+      "permanent": true
+    },
+    {
+      "source": "/tools/baby-clothing-and-rompers",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-baby-clothing-and-rompers",
+      "permanent": true
+    },
+    {
+      "source": "/tools/clocks-and-wall-art",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-clocks-and-wall-art",
+      "permanent": true
+    },
+    {
+      "source": "/tools/carpets-and-rugs",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-carpets-and-rugs",
+      "permanent": true
+    },
+    {
+      "source": "/tools/musical-instruments-and-accessories",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-musical-instruments-and-accessories",
+      "permanent": true
+    },
+    {
+      "source": "/tools/eyelashes-and-nail-art",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-eyelashes-and-nail-art",
+      "permanent": true
+    },
+    {
+      "source": "/tools/handcrafts-and-ethnic-apparel",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-handcrafts-and-ethnic-apparel",
+      "permanent": true
+    },
+    {
+      "source": "/tools/copper-utensils-and-jugs",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-copper-utensils-and-jugs",
+      "permanent": true
+    },
+    {
+      "source": "/tools/hair-care-and-shampoos",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-hair-care-and-shampoos",
+      "permanent": true
+    },
+    {
+      "source": "/tools/cleaning-supplies-and-mops",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-cleaning-supplies-and-mops",
+      "permanent": true
+    },
+    {
+      "source": "/tools/automotive-accessories-and-helmets",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-automotive-accessories-and-helmets",
+      "permanent": true
+    },
+    {
+      "source": "/tools/books-and-educational-kits",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-books-and-educational-kits",
+      "permanent": true
+    },
+    {
+      "source": "/tools/gaming-accessories-and-headsets",
+      "destination": "https://www.zeperai.in/tools/remove-background-for-gaming-accessories-and-headsets",
+      "permanent": true
+    },
+    {
       "source": "/background-remover",
       "destination": "https://www.zeperai.in/tools/background-remover",
       "permanent": true
@@ -43,6 +323,17 @@
     {
       "source": "/blog/:path*",
       "destination": "https://www.zeperai.in/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "zeperai.in"
+        }
+      ],
+      "destination": "https://www.zeperai.in/:path*",
       "permanent": true
     }
   ],
@@ -88,8 +379,184 @@
       "destination": "/api"
     },
     {
-      "source": "/((?!api/|ai-catalog\\.json|\\.well-known/|llms\\.txt|robots\\.txt|sitemap\\.xml|.*\\.[a-zA-Z0-9]+).*)",
+      "source": "/login",
       "destination": "/index.html"
+    },
+    {
+      "source": "/signup",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/campaign-studio",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/campaigns",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/campaigns/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin-login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin-portal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/portal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin-dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/login",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/signup",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/campaign-studio",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/campaigns",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/campaigns/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin-login",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/login",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin-portal",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/portal",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin-dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/404.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

@@ -35,6 +35,14 @@ export default defineConfig(({ mode }) => {
         }
       }
     ],
+    // Prefer ESM exports for React Router v7 during server-side prerendering.
+    ssr: {
+      external: ['@resvg/resvg-js', 'sharp'],
+      noExternal: ['react-router', 'react-router-dom'],
+      resolve: {
+        conditions: ['module', 'import', 'node', 'module-sync', 'development|production'],
+      },
+    },
     server: {
       warmup: {
         clientFiles: [
@@ -65,10 +73,7 @@ export default defineConfig(({ mode }) => {
         'react-router-dom',
       ],
       alias: {
-        'react': path.resolve(__dirname, 'node_modules/react'),
-        'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
-        'react-router': path.resolve(__dirname, 'node_modules/react-router'),
-        'react-router-dom': path.resolve(__dirname, 'node_modules/react-router-dom'),
+        'react-router-dom': path.resolve(__dirname, 'node_modules/react-router/dist/production/index.mjs'),
       },
     },
     optimizeDeps: {
@@ -78,7 +83,11 @@ export default defineConfig(({ mode }) => {
         'App.tsx',
         'components/**/*.{ts,tsx,js,jsx}',
         'src/**/*.{ts,tsx,js,jsx}',
+        // Keep server-only modules out of the browser dependency scan. They load native addons.
+        '!src/campaignStudio/server/**/*',
       ],
+      // Native addons are runtime server dependencies and must never enter Vite's optimizer bundle.
+      exclude: ['@resvg/resvg-js', 'sharp'],
       include: [
         'react',
         'react-dom',
@@ -86,7 +95,6 @@ export default defineConfig(({ mode }) => {
         'react/jsx-runtime',
         'react/jsx-dev-runtime',
         'react-router',
-        'react-router-dom',
         'react-helmet-async',
         'framer-motion',
         'lucide-react',

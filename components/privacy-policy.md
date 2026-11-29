@@ -40,7 +40,7 @@ We use your data to:
 
 ### 4. How long we keep your data
 
-We retain account and content data for as long as your account is active. If you delete your account, we delete your uploaded images and generated content within 30 days, except where we are required to retain billing/transaction records for accounting and tax purposes (typically up to 8 years, as required under Indian law).
+We retain account and content data while your account is active. To request account and data deletion, contact team@Zeperai.in. We review requests and delete or anonymize information that we no longer need, subject to applicable legal, accounting, security, dispute-resolution, and technical backup requirements. Some records may need to be retained for a limited period where the law requires it.
 
 ### 5. Who we share your data with
 

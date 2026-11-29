@@ -16,7 +16,7 @@ import { BounceCardsSection } from './BounceCardsSection.js';
 import { Footer } from './Footer.js';
 import { Hero } from './components/Hero.js';
 import { SEO } from '../../components/SEO.js';
-import { ProductSchema, OrganizationSchema, SoftwareAppSchema, FAQSchema } from '../../components/StructuredData.js';
+import { OrganizationSchema, SoftwareAppSchema, FAQSchema } from '../../components/StructuredData.js';
 
 interface FeatureCardProps {
   title: string;
@@ -138,7 +138,7 @@ export const LandingPage: React.FC = () => {
     },
     {
       title: 'AI UGC Influencer',
-      description: 'Create realistic creator and influencer photos showcasing your product.',
+      description: 'Create AI-generated creator-style visuals to present your product in social content.',
       color: '#FCD8FC',
       accentColor: '#EC4899',
       iconName: 'user',
@@ -165,7 +165,7 @@ export const LandingPage: React.FC = () => {
     },
     {
       title: 'Background Remover',
-      description: 'Instant, 100% in-browser transparent PNG cutouts for products and models.',
+      description: 'Remove image backgrounds in your browser and export transparent PNG cutouts.',
       color: '#FCD8FC',
       accentColor: '#BE185D',
       iconName: 'magic-wand',
@@ -186,15 +186,15 @@ export const LandingPage: React.FC = () => {
   const faqs = [
     {
       q: 'Will my creatives look like cheap or generic AI?',
-      a: 'No. ZeperAi is tuned specifically for commercial product photography and branding. It maintains physical lighting accuracy, surface textures, and real packaging without plastic artifacts.'
+      a: 'ZeperAI includes workflows for product photography, lifestyle scenes, and ad creatives. Review each generated image before publishing to check product details, labels, and visual accuracy.'
     },
     {
       q: 'How does ZeperAi prevent my actual product label and logo from distorting?',
-      a: 'Our pipeline isolates your uploaded product and keeps its original packaging, typography, and logos preserved while placing it seamlessly into high-converting scenes.'
+      a: 'AI image generation can alter small product details, labels, or typography. Check the generated result carefully and use the approval workflow before publishing.'
     },
     {
       q: 'Do I own commercial rights to the generated creatives?',
-      a: 'Yes, you own full commercial rights to all images and creatives you generate on ZeperAi for your store, ads, catalogs, and marketing campaigns.'
+      a: 'Commercial usage depends on your plan and the applicable terms. Review the current plan details and Terms before using generated assets in paid campaigns.'
     },
     {
       q: 'How do credits work?',
@@ -202,18 +202,17 @@ export const LandingPage: React.FC = () => {
     },
     {
       q: 'Can I remove backgrounds for free?',
-      a: 'Yes! Our built-in Background Remover runs right in your browser with unlimited transparent exports for standard resolutions.'
+      a: 'Yes. The free background-removal workflow runs in your browser. Available output sizes and usage limits are shown in the tool.'
     }
   ];
 
   return (
     <>
       <SEO
-        title="ZeperAi Studio | AI Creative Platform for D2C & E-commerce Brands"
-        description="Generate on-brand product photos, ads, and social content in seconds with ZeperAi Studio — the AI creative platform built for D2C and e-commerce brands."
+        title="ZeperAI Studio | AI Product Photos & Ads for D2C Brands"
+        description="Generate on-brand product photos, ad creatives, and social content with ZeperAI Studio, an AI creative platform for D2C and e-commerce brands."
         canonicalUrl="https://zeperai.in/"
       />
-      <ProductSchema />
       <OrganizationSchema />
       <SoftwareAppSchema />
       <FAQSchema />
@@ -241,13 +240,13 @@ export const LandingPage: React.FC = () => {
                   <span className="text-zinc-600 font-black">•</span>
                   <span className="text-zinc-200">No Cameras or Physical Studios Needed</span>
                   <span className="text-zinc-600 font-black">•</span>
-                  <span className="text-zinc-100 font-bold">Trusted by 50+ Indian D2C Brands</span>
+                  <span className="text-zinc-100 font-bold">Built for D2C and e-commerce teams</span>
                   <span className="text-zinc-600 font-black">•</span>
-                  <span className="text-zinc-200">Commercial Rights Included</span>
+                  <span className="text-zinc-200">Commercial Usage on Eligible Plans</span>
                   <span className="text-zinc-600 font-black">•</span>
-                  <span className="text-zinc-200">Instant 1-Click Background Removal</span>
+                  <span className="text-zinc-200">Browser-Based Background Removal</span>
                   <span className="text-zinc-600 font-black">•</span>
-                  <span className="text-zinc-200">Studio Quality 4K Ultra-HD Output</span>
+                  <span className="text-zinc-200">Product-Ready Image Exports</span>
                   <span className="text-zinc-600 font-black">•</span>
                 </div>
               ))}

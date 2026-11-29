@@ -17,7 +17,7 @@ import {
 import { BACKGROUND_REMOVER_NICHES } from '../data/backgroundRemoverNiches.js';
 
 export const ToolsHubPage: React.FC = () => {
-  const featuredNiches = Object.values(BACKGROUND_REMOVER_NICHES).slice(0, 8);
+  const featuredNiches = Object.values(BACKGROUND_REMOVER_NICHES);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -31,7 +31,7 @@ export const ToolsHubPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
       <SEO
-        title="Free Indian D2C Calculators & E-Commerce Tools (2026) | ZeperAI"
+        title="Free Indian E-Commerce Tools & Calculators | ZeperAI"
         description="Free interactive business calculators and studio image tools for Indian D2C founders, performance marketers, and Blinkit, Zepto & Amazon sellers."
         canonicalUrl="/tools"
       />

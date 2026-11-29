@@ -29,7 +29,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           </h1>
           <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500 border-t border-slate-100 pt-4">
             <div>
-              <span className="text-slate-400">Last Updated:</span> August 2026
+              <span className="text-slate-400">Last Updated:</span> November 2026
             </div>
             <div className="h-3 w-px bg-slate-200" />
             <div>
@@ -58,32 +58,6 @@ export const PrivacyPolicyPage: React.FC = () => {
               team@Zeperai.in
             </a>.
           </div>
-
-          {/* Compliance Badges Banner */}
-          <div className="bg-gradient-to-r from-indigo-50/80 via-blue-50/50 to-indigo-50/80 border border-indigo-100 rounded-2xl p-4 sm:p-5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-900 mb-3 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Global Data Protection & Regulatory Compliance
-            </h3>
-            <div className="flex flex-wrap gap-2 text-xs font-bold">
-              <span className="px-3 py-1 bg-white border border-indigo-200/80 text-indigo-900 rounded-lg shadow-2xs flex items-center gap-1.5">
-                <span className="text-emerald-600 font-extrabold">✓</span> GDPR (EU & UK)
-              </span>
-              <span className="px-3 py-1 bg-white border border-indigo-200/80 text-indigo-900 rounded-lg shadow-2xs flex items-center gap-1.5">
-                <span className="text-emerald-600 font-extrabold">✓</span> CCPA / CPRA (California)
-              </span>
-              <span className="px-3 py-1 bg-white border border-indigo-200/80 text-indigo-900 rounded-lg shadow-2xs flex items-center gap-1.5">
-                <span className="text-emerald-600 font-extrabold">✓</span> LGPD (Brazil)
-              </span>
-              <span className="px-3 py-1 bg-white border border-indigo-200/80 text-indigo-900 rounded-lg shadow-2xs flex items-center gap-1.5">
-                <span className="text-emerald-600 font-extrabold">✓</span> PIPL (China)
-              </span>
-              <span className="px-3 py-1 bg-white border border-indigo-200/80 text-indigo-900 rounded-lg shadow-2xs flex items-center gap-1.5">
-                <span className="text-emerald-600 font-extrabold">✓</span> DPDP Act 2023 (India)
-              </span>
-            </div>
-          </div>
-
           <hr className="border-slate-100" />
 
           {/* Section 1 */}
@@ -144,9 +118,8 @@ export const PrivacyPolicyPage: React.FC = () => {
               <li>Send you service-related updates (and marketing emails only if you opt in)</li>
               <li>Comply with legal and tax obligations</li>
             </ul>
-
-            <div className="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-4 text-emerald-950 text-xs sm:text-sm font-medium mt-3">
-              🛡️ <strong>AI Model Training Guarantee:</strong> We do not use the images you upload to train or improve our AI models. Your uploaded images are processed solely to generate the output you request and are not used for any other purpose.
+            <div className="bg-stone-50 border border-stone-200 rounded-2xl p-4 text-stone-700 text-xs sm:text-sm mt-3">
+              <strong>AI feature processing:</strong> Some features process content through third-party AI providers to generate the output you request, while other tools process images in your browser. Check the relevant feature information before uploading content, and avoid submitting sensitive or confidential material unless you are comfortable with its processing.
             </div>
           </section>
 
@@ -154,7 +127,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           <section className="space-y-3">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">4. How long we keep your data</h2>
             <p>
-              We retain account and content data for as long as your account is active. If you delete your account, we delete your uploaded images and generated content within 30 days, except where we are required to retain billing/transaction records for accounting and tax purposes (typically up to 8 years, as required under Indian law).
+              We retain account and content data while your account is active. To request account and data deletion, contact team@Zeperai.in. We review requests and delete or anonymize information that we no longer need, subject to applicable legal, accounting, security, dispute-resolution, and technical backup requirements. Some records may need to be retained for a limited period where the law requires it.
             </p>
           </section>
 

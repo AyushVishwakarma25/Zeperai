@@ -21,13 +21,6 @@ export const getGoogleProductSchema = () => ({
     "name": "ZeperAi"
   },
   "category": "Software > Multimedia & Graphic Design Software",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "248",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
   "offers": {
     "@type": "AggregateOffer",
     "url": "https://www.zeperai.in/pricing",
@@ -102,38 +95,20 @@ export const getGoogleProductSchema = () => ({
  */
 export const getBackgroundRemoverProductSchema = () => ({
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "SoftwareApplication",
   "name": "ZeperAi Instant Background Remover Pro",
   "image": [
     "https://www.zeperai.in/og-image.jpg"
   ],
-  "description": "High-precision AI background removal tool for e-commerce products, fashion models, and marketing assets. Instant transparent PNG download with zero halo artifacts.",
-  "sku": "ZEPER-BG-REMOVER",
-  "mpn": "ZEPER-TOOL-BG",
-  "brand": {
-    "@type": "Brand",
-    "name": "ZeperAi"
-  },
-  "category": "Software > Photo & Graphic Design Software",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "192",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
+  "description": "Browser-based background removal for product photos and creative assets, with transparent PNG export.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web browser",
+  "url": "https://www.zeperai.in/tools/background-remover",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "INR",
-    "priceValidUntil": "2027-12-31",
-    "availability": "https://schema.org/InStock",
-    "itemCondition": "https://schema.org/NewCondition",
-    "url": "https://www.zeperai.in/tools/background-remover",
-    "seller": {
-      "@type": "Organization",
-      "name": "ZeperAi"
-    }
+    "url": "https://www.zeperai.in/tools/background-remover"
   }
 });
 
@@ -180,13 +155,6 @@ export const getPricingProductsSchema = () => [
     "description": "300 monthly credits, all flagship models unlocked, priority generation speed, high resolution exports, and commercial usage.",
     "sku": "ZEPER-PLAN-PRO",
     "brand": { "@type": "Brand", "name": "ZeperAi" },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "145",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "offers": {
       "@type": "Offer",
       "price": "1999",

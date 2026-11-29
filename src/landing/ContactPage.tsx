@@ -15,7 +15,7 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-stone-50/30 text-zinc-900 font-manrope selection:bg-[#C8CEFE]">
       <SEO
-        title="Contact Us | ZeperAi Studio"
+        title="Contact ZeperAI | Support & Sales"
         description="Get in touch with the ZeperAi Studio team — we're here to help with questions about our AI creative platform."
         canonicalUrl="/contact"
       />

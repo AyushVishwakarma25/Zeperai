@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { 
   BACKGROUND_REMOVER_NICHES, 
   ALL_NICHE_SLUGS,
@@ -26,7 +26,7 @@ interface Props {
   user?: any;
   onDeductCredits?: (cost: number) => boolean;
   onRefundCredits?: (cost: number) => void;
-  // Optional pre-selected slug for SSR prerendering without useParams hook
+  // Optional pre-selected slug for SSR prerendering
   forcedSlug?: string;
 }
 
@@ -38,19 +38,24 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
 }) => {
   const params = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  let rawSlug = forcedSlug || params.slug || 'amazon-india-products';
-  if (rawSlug.startsWith('remove-background-for-')) {
-    rawSlug = rawSlug.replace(/^remove-background-for-/, '');
-  }
-  const niche: BackgroundRemoverNiche = BACKGROUND_REMOVER_NICHES[rawSlug] || BACKGROUND_REMOVER_NICHES['amazon-india-products'];
-
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
+  let rawSlug = forcedSlug || params.slug || '';
+  if (rawSlug.startsWith('remove-background-for-')) {
+    rawSlug = rawSlug.replace(/^remove-background-for-/, '');
+  }
+  const niche: BackgroundRemoverNiche | undefined = BACKGROUND_REMOVER_NICHES[rawSlug];
+  if (!niche) return <Navigate to="/tools" replace />;
+
   const canonicalUrl = `https://www.zeperai.in/tools/remove-background-for-${niche.slug}`;
+  const seoTitle = `${niche.shortTitle} | ZeperAI`;
+  const seoDescription = niche.metaDescription.length > 155
+    ? `${niche.metaDescription.slice(0, 152).replace(/\s+\S*$/, '').trimEnd()}…`
+    : niche.metaDescription;
 
   // JSON-LD Schemas
   const softwareAppSchema = {
@@ -58,7 +63,7 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
     '@type': 'WebApplication',
     'name': `${niche.shortTitle} - ZeperAI`,
     'url': canonicalUrl,
-    'description': niche.metaDescription,
+    'description': seoDescription,
     'applicationCategory': 'MultimediaApplication',
     'operatingSystem': 'All (Web Browser, WebAssembly)',
     'browserRequirements': 'Requires JavaScript and WebAssembly support',
@@ -66,13 +71,6 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
       '@type': 'Offer',
       'price': '0',
       'priceCurrency': 'INR',
-    },
-    'aggregateRating': {
-      '@type': 'AggregateRating',
-      'ratingValue': '4.9',
-      'ratingCount': '1420',
-      'bestRating': '5',
-      'worstRating': '1',
     },
   };
 
@@ -133,8 +131,8 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
   return (
     <>
       <SEO
-        title={niche.metaTitle}
-        description={niche.metaDescription}
+        title={seoTitle}
+        description={seoDescription}
         canonicalUrl={canonicalUrl}
         schema={[softwareAppSchema, breadcrumbSchema, faqPageSchema]}
       />
@@ -196,12 +194,12 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
           <section className="py-12 sm:py-16 bg-stone-50/60 border-y border-stone-200 px-4 sm:px-6 lg:px-8">
             <div className="max-w-5xl mx-auto">
               <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-                <span className="text-xs uppercase font-extrabold tracking-widest text-stone-500">2026 Standards</span>
+                <span className="text-xs uppercase font-extrabold tracking-widest text-stone-500">Image preparation</span>
                 <h2 className="text-2xl sm:text-3xl font-bold font-lora text-zinc-950 mt-1">
-                  {niche.marketplace} Image Specifications
+                  Suggested image settings
                 </h2>
                 <p className="text-sm text-stone-600 mt-2">
-                  Official catalog compliance requirements to prevent automated listing suppression.
+                  These are practical starting points, not official marketplace requirements. Image rules can vary by category and change over time, so check the latest seller documentation before uploading.
                 </p>
               </div>
 
@@ -209,37 +207,37 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Resolution</span>
                   <div className="text-base font-bold text-zinc-900 mt-1">{niche.specs.recommendedResolution}</div>
-                  <p className="text-xs text-stone-500 mt-1.5">Enables automated 3x hover zoom on desktop</p>
+                  <p className="text-xs text-stone-500 mt-1.5">Higher resolution can provide more detail when image zoom is supported</p>
                 </div>
 
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Aspect Ratio</span>
                   <div className="text-base font-bold text-zinc-900 mt-1">{niche.specs.aspectRatio}</div>
-                  <p className="text-xs text-stone-500 mt-1.5">Standardized catalog grid layout</p>
+                  <p className="text-xs text-stone-500 mt-1.5">Use a consistent crop across related product images</p>
                 </div>
 
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Background Standard</span>
                   <div className="text-base font-bold text-emerald-700 mt-1">RGB (255, 255, 255) / Hex #FFFFFF</div>
-                  <p className="text-xs text-stone-500 mt-1.5">True 100% pure white perimeter mandatory</p>
+                  <p className="text-xs text-stone-500 mt-1.5">Use a pure white background when the listing rules require it</p>
                 </div>
 
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Frame Occupancy</span>
                   <div className="text-base font-bold text-zinc-900 mt-1">{niche.specs.frameOccupancy}</div>
-                  <p className="text-xs text-stone-500 mt-1.5">Prevents small product display on mobile</p>
+                  <p className="text-xs text-stone-500 mt-1.5">Keep the product clear without cropping important details</p>
                 </div>
 
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Accepted Formats</span>
                   <div className="text-base font-bold text-zinc-900 mt-1">{niche.specs.allowedFormats}</div>
-                  <p className="text-xs text-stone-500 mt-1.5">sRGB / 8-bit color depth</p>
+                  <p className="text-xs text-stone-500 mt-1.5">{niche.specs.colorProfile}</p>
                 </div>
 
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Max File Size</span>
                   <div className="text-base font-bold text-zinc-900 mt-1">{niche.specs.maxFileSize}</div>
-                  <p className="text-xs text-stone-500 mt-1.5">Fast CDN loading on mobile apps</p>
+                  <p className="text-xs text-stone-500 mt-1.5">Check the current marketplace upload limit for your category</p>
                 </div>
               </div>
             </div>
@@ -251,10 +249,10 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
             <div className="mb-10 text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 text-stone-700 border border-stone-200 text-xs font-bold uppercase tracking-wider mb-3">
                 <FileCheck2 className="w-3.5 h-3.5" />
-                <span>Seller Masterclass</span>
+                <span>Image preparation guide</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold font-lora text-zinc-950 tracking-tight">
-                {niche.name}: 2026 Image Guidelines &amp; Compliance Guide
+                {niche.name}: Product Image Preparation Guide
               </h2>
               <p className="text-stone-600 mt-3 text-base sm:text-lg font-light leading-relaxed">
                 {niche.guideOverview}
@@ -289,10 +287,10 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
               <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2.5 text-rose-900 font-bold text-base sm:text-lg font-lora">
                   <AlertTriangle className="w-5 h-5 text-rose-600" />
-                  <span>Top 5 Reasons {niche.marketplace} Rejects Product Photos</span>
+                  <span>Common product-image issues to review</span>
                 </div>
                 <p className="text-xs sm:text-sm text-rose-800">
-                  Avoid these common mistakes to prevent automated catalog deactivation and listing suppression:
+                  Before exporting, check for these common product-image issues:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   {niche.rejectionChecklist.map((item, cidx) => (
@@ -318,7 +316,7 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
                 Turn your clean {niche.name.toLowerCase()} cutout into a luxury commercial ad
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto font-normal">
-                Don't settle for flat white packshots for your social media ads, banners, and secondary gallery photos. Place your cutout onto marble pedestals, festive Diwali sets, or professional model hands in 1 click.
+                Don't settle for flat white packshots for your social media ads, banners, and secondary gallery photos. Use your cutout in product scenes, seasonal sets, or model-led visuals with the Studio tools.
               </p>
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
