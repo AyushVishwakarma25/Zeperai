@@ -101,7 +101,10 @@ export default function AdminDashboard() {
         });
         if (res.data?.is_admin) {
           setIsAdmin(true);
-          setAdminUser(getStoredAdminUser() || { username: 'admin', name: 'Admin Master', email: 'admin@zeper.ai' });
+          setAdminUser(
+            res.data.user ||
+              getStoredAdminUser() || { username: 'admin', name: 'Administrator', email: '' },
+          );
         } else {
           clearAdminAuthSession();
           navigate('/admin-login', { replace: true });
@@ -119,6 +122,17 @@ export default function AdminDashboard() {
       fetchUsers();
     }
   }, [isAdmin, activeTab, page, search, tierFilter, statusFilter, adminFilter, sortBy, sortOrder]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const handleAdminLogout = () => {
     clearAdminAuthSession();
@@ -326,15 +340,15 @@ export default function AdminDashboard() {
                 {adminUser?.avatar_url ? (
                   <img src={adminUser.avatar_url} className="w-full h-full object-cover" alt="" />
                 ) : (
-                  <span>{(adminUser?.name || adminUser?.username || 'M').charAt(0).toUpperCase()}</span>
+                  <span>{(adminUser?.name || adminUser?.username || 'A').charAt(0).toUpperCase()}</span>
                 )}
               </div>
               <div className="hidden sm:flex flex-col text-left">
                 <span className="text-xs font-bold text-slate-900 leading-tight">
-                  {adminUser?.name || 'MadMan'}
+                  {adminUser?.name || adminUser?.username || 'Administrator'}
                 </span>
                 <span className="text-[11px] text-slate-500 font-normal leading-tight">
-                  {adminUser?.email || 'admin@zeper.ai'}
+                  {adminUser?.email || 'Admin Session'}
                 </span>
               </div>
             </div>
@@ -490,6 +504,7 @@ export default function AdminDashboard() {
                       >
                         <option value="">All Tiers</option>
                         <option value="Free">Free</option>
+                        <option value="PayAsYouGo">PayAsYouGo</option>
                         <option value="Pro">Pro</option>
                         <option value="Agency">Agency</option>
                       </select>

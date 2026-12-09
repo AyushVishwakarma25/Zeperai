@@ -615,7 +615,7 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 const requireAdmin = async (req: any, res: any, next: any) => {
   if (!req.user || !req.user.id) return res.status(401).json({ error: 'Not authenticated.' });
 
-  if (req.isAdminMaster || req.user.is_admin === true) {
+  if (req.isAdminMaster || checkUserAdminStatus(req.user)) {
     return next();
   }
 
@@ -847,7 +847,12 @@ const requireAdmin = async (req: any, res: any, next: any) => {
       location: profile.location || '',
       avatarUrl: profile.avatar_url || '',
       tier: finalIsAdmin ? 'Pro' : (profile.tier || req.user.user_metadata?.tier || req.user.user_metadata?.plan || 'Free'),
-      isAdmin: finalIsAdmin
+      isAdmin: finalIsAdmin,
+      companyName: profile.company_name || '',
+      billingAddress: profile.billing_address || '',
+      billingState: profile.billing_state || '',
+      billingPincode: profile.billing_pincode || '',
+      gstin: profile.gstin || ''
     });
   }));
 
@@ -863,6 +868,15 @@ const requireAdmin = async (req: any, res: any, next: any) => {
     if (updates.avatarUrl !== undefined) dbUpdates.avatar_url = updates.avatarUrl;
     if (updates.avatar_url !== undefined) dbUpdates.avatar_url = updates.avatar_url;
     if (updates.role !== undefined) dbUpdates.role = updates.role;
+    if (updates.companyName !== undefined) dbUpdates.company_name = updates.companyName;
+    if (updates.company_name !== undefined) dbUpdates.company_name = updates.company_name;
+    if (updates.billingAddress !== undefined) dbUpdates.billing_address = updates.billingAddress;
+    if (updates.billing_address !== undefined) dbUpdates.billing_address = updates.billing_address;
+    if (updates.billingState !== undefined) dbUpdates.billing_state = updates.billingState;
+    if (updates.billing_state !== undefined) dbUpdates.billing_state = updates.billing_state;
+    if (updates.billingPincode !== undefined) dbUpdates.billing_pincode = updates.billingPincode;
+    if (updates.billing_pincode !== undefined) dbUpdates.billing_pincode = updates.billing_pincode;
+    if (updates.gstin !== undefined) dbUpdates.gstin = updates.gstin;
 
     const { data, error } = await adminClient
       .from('profiles')
@@ -886,7 +900,12 @@ const requireAdmin = async (req: any, res: any, next: any) => {
       location: data.location || '',
       avatarUrl: data.avatar_url || '',
       tier: isProAdmin ? 'Pro' : (data.tier || 'Free'),
-      isAdmin: isProAdmin
+      isAdmin: isProAdmin,
+      companyName: data.company_name || '',
+      billingAddress: data.billing_address || '',
+      billingState: data.billing_state || '',
+      billingPincode: data.billing_pincode || '',
+      gstin: data.gstin || ''
     });
   }));
 
@@ -2866,8 +2885,19 @@ const requireAdmin = async (req: any, res: any, next: any) => {
     res.json({ success: true, count: objectPaths.length, bytesFreed });
   }));
 
-  app.get('/api/admin/check', requireAuth, requireAdmin, (req, res) => {
-    res.json({ success: true, is_admin: true });
+  app.get('/api/admin/check', requireAuth, requireAdmin, (req: any, res: any) => {
+    const email = req.user?.email || '';
+    res.json({
+      success: true,
+      is_admin: true,
+      user: {
+        username: req.user?.username || (email ? email.split('@')[0] : 'admin'),
+        name: req.user?.name || req.user?.user_metadata?.full_name || 'Administrator',
+        email,
+        role: req.user?.role || 'Administrator',
+        is_admin: true,
+      },
+    });
   });
 
   app.get('/api/admin/users', requireAuth, requireAdmin, asyncHandler(async (req: any, res: any) => {
@@ -3264,8 +3294,8 @@ const requireAdmin = async (req: any, res: any, next: any) => {
   app.post('/api/admin/users/:id/update-tier', requireAuth, requireAdmin, asyncHandler(async (req: any, res: any) => {
     const targetUserId = req.params.id;
     const { tier } = req.body;
-    if (!tier || !['Free', 'PayAsYouGo', 'Pro'].includes(tier)) {
-      throw new AppError('Valid tier (Free, PayAsYouGo, Pro) is required', 400);
+    if (!tier || !['Free', 'PayAsYouGo', 'Pro', 'Agency'].includes(tier)) {
+      throw new AppError('Valid tier (Free, PayAsYouGo, Pro, Agency) is required', 400);
     }
 
     const adminClient = await getAdminSupabaseClient();
@@ -3973,7 +4003,7 @@ const requireAdmin = async (req: any, res: any, next: any) => {
           .from('subscriptions')
           .select('*')
           .eq('user_id', userId)
-          .eq('status', 'active')
+          .in('status', ['active', 'authenticated', 'pending', 'cancelled'])
           .order('created_at', { ascending: false })
           .limit(1)
           .maybeSingle();
@@ -3998,8 +4028,11 @@ const requireAdmin = async (req: any, res: any, next: any) => {
         success: true,
         key_id: keyId,
         subscription_id: subData.razorpay_subscription_id || subData.id,
-        status: subData.status,
-        next_billing_date: formattedBillingDate,
+        status: subData.cancel_at_period_end ? 'cancelled' : subData.status,
+        next_billing_date:
+          subData.cancel_at_period_end || subData.status === 'cancelled'
+            ? 'Cancels at end of cycle'
+            : formattedBillingDate,
         plan_name: subData.plan_name || 'Pro Creator Subscription (600 Credits/mo)',
         amount: `₹${subData.amount}${subData.plan_id === 'pro' ? '/mo' : ''}`
       });
@@ -4058,6 +4091,61 @@ const requireAdmin = async (req: any, res: any, next: any) => {
         amount: '₹0 / 7 days'
       });
     }
+  }));
+
+  app.post(['/api/razorpay/cancel-subscription', '/api/cancel-subscription'], requireAuth, asyncHandler(async (req: any, res: any) => {
+    const userId = req.user?.id;
+    const { subscriptionId, reason } = req.body || {};
+    if (!userId) throw new AppError('Authentication required.', 401);
+
+    const adminClient = await getAdminSupabaseClient();
+    let query = adminClient
+      .from('subscriptions')
+      .select('*')
+      .eq('user_id', userId)
+      .in('status', ['active', 'authenticated', 'pending'])
+      .order('created_at', { ascending: false })
+      .limit(1);
+
+    if (subscriptionId && typeof subscriptionId === 'string' && !subscriptionId.startsWith('sub_')) {
+      query = query.or(`id.eq.${subscriptionId},razorpay_subscription_id.eq.${subscriptionId}`);
+    }
+
+    const { data: sub, error: subErr } = await query.maybeSingle();
+    if (subErr) {
+      throw new AppError('Failed to look up active subscription.', 500);
+    }
+
+    if (sub?.razorpay_subscription_id) {
+      const { keyId, keySecret } = getRazorpayKeys();
+      if (keyId && keySecret) {
+        const Razorpay = (await import('razorpay')).default;
+        const rzp = new Razorpay({ key_id: keyId, key_secret: keySecret });
+        await rzp.subscriptions.cancel(sub.razorpay_subscription_id, 1);
+      }
+    }
+
+    if (sub?.id) {
+      await adminClient
+        .from('subscriptions')
+        .update({
+          status: 'cancelled',
+          cancel_at_period_end: true,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', sub.id)
+        .eq('user_id', userId);
+    }
+
+    return res.json({
+      success: true,
+      status: 'cancelled',
+      cancel_at_period_end: true,
+      next_billing_date: 'Cancels at end of cycle',
+      message: reason
+        ? `Auto-renewal disabled (${String(reason).slice(0, 120)}). Your current plan credits remain active until cycle end.`
+        : 'Auto-renewal disabled. Your current plan credits will remain active until the end of your billing cycle.',
+    });
   }));
 
   // In-flight payment lock map to prevent near-simultaneous concurrency on the same instance
@@ -5276,6 +5364,29 @@ const requireAdmin = async (req: any, res: any, next: any) => {
     }
   }));
 
+  const BG_PRO_TIMEOUT_MS = 90000; // Allow up to 90s for Cloud Run min-instances=0 cold start + inference
+
+  async function normalizeBgProImageBuffer(buffer: Buffer, maxEdge = 2048): Promise<Buffer> {
+    try {
+      const sharp = (await import('sharp')).default;
+      const image = sharp(buffer).rotate();
+      const meta = await image.metadata();
+      const longest = Math.max(meta.width || 0, meta.height || 0);
+      if (longest > maxEdge) {
+        return await image
+          .resize({ width: maxEdge, height: maxEdge, fit: 'inside', withoutEnlargement: true })
+          .png({ compressionLevel: 6 })
+          .toBuffer();
+      }
+      if (meta.orientation && meta.orientation !== 1) {
+        return await image.png({ compressionLevel: 6 }).toBuffer();
+      }
+      return buffer;
+    } catch {
+      return buffer;
+    }
+  }
+
   app.post(['/api/remove-bg-pro', '/remove-bg-pro'], requireAuth, aiLimiter, asyncHandler(async (req: any, res: any) => {
     const { imageUrl, imageBase64 } = req.body;
     const proBgUrl = process.env.BG_REMOVER_PRO_URL || process.env.BG_REMOVER_URL || "https://zeperai-bg-remover-pro-rrttxscxyq-as.a.run.app";
@@ -5320,12 +5431,14 @@ const requireAdmin = async (req: any, res: any, next: any) => {
     if (imageUrl) {
       formData.append('image_url', imageUrl);
     } else if (base64Data) {
-      const buffer = Buffer.from(base64Data, 'base64');
-      formData.append('file', buffer, { filename: 'image.png' });
+      const rawBuffer = Buffer.from(base64Data, 'base64');
+      const normalizedBuffer = await normalizeBgProImageBuffer(rawBuffer);
+      formData.append('file', normalizedBuffer, { filename: 'image.png', contentType: 'image/png' });
     }
 
     try {
       let response;
+      const upstreamStart = Date.now();
       if (proBgUrl) {
           const headers: Record<string, string> = { ...formData.getHeaders() };
           if (apiKey) {
@@ -5334,7 +5447,9 @@ const requireAdmin = async (req: any, res: any, next: any) => {
           response = await axios.post(`${proBgUrl}/remove-background`, formData, {
             headers,
             responseType: 'arraybuffer',
+            timeout: BG_PRO_TIMEOUT_MS,
           });
+          console.log(`[bg-remover-pro] /api/remove-bg-pro completed in ${Date.now() - upstreamStart}ms`);
       } else if (process.env.REMOVE_BG_API_KEY) {
           formData.append('size', 'auto');
           response = await axios.post('https://api.remove.bg/v1.0/removebg', formData, {
@@ -5343,6 +5458,7 @@ const requireAdmin = async (req: any, res: any, next: any) => {
               'X-API-Key': process.env.REMOVE_BG_API_KEY,
             },
             responseType: 'arraybuffer',
+            timeout: BG_PRO_TIMEOUT_MS,
           });
       } else {
           throw new AppError('Background removal service is not configured.', 500, 'Background removal service is not configured.');
@@ -5411,9 +5527,11 @@ const requireAdmin = async (req: any, res: any, next: any) => {
     
     try {
         let response;
+        const upstreamStart = Date.now();
         if (PRO_SERVICE_URL) {
+            const normalizedBuffer = await normalizeBgProImageBuffer(file.buffer);
             const formData = new FormData();
-            formData.append('file', file.buffer, { filename: file.originalname || 'image.png', contentType: file.mimetype });
+            formData.append('file', normalizedBuffer, { filename: file.originalname || 'image.png', contentType: 'image/png' });
             const headers: Record<string, string> = { ...formData.getHeaders() };
             if (INTERNAL_API_KEY) {
                 headers['X-Internal-Key'] = INTERNAL_API_KEY;
@@ -5421,11 +5539,13 @@ const requireAdmin = async (req: any, res: any, next: any) => {
             response = await axios.post(`${PRO_SERVICE_URL}/remove-background`, formData, {
                 headers,
                 responseType: 'arraybuffer',
-                timeout: 60000,
+                timeout: BG_PRO_TIMEOUT_MS,
             });
+            console.log(`[bg-remover-pro] /api/background-remover-pro completed in ${Date.now() - upstreamStart}ms`);
         } else if (process.env.REMOVE_BG_API_KEY) {
+            const normalizedBuffer = await normalizeBgProImageBuffer(file.buffer);
             const removeBgFormData = new FormData();
-            removeBgFormData.append('image_file', file.buffer, { filename: file.originalname || 'image.png' });
+            removeBgFormData.append('image_file', normalizedBuffer, { filename: file.originalname || 'image.png' });
             removeBgFormData.append('size', 'auto');
             response = await axios.post('https://api.remove.bg/v1.0/removebg', removeBgFormData, {
                 headers: {
@@ -5433,7 +5553,7 @@ const requireAdmin = async (req: any, res: any, next: any) => {
                     'X-API-Key': process.env.REMOVE_BG_API_KEY,
                 },
                 responseType: 'arraybuffer',
-                timeout: 60000,
+                timeout: BG_PRO_TIMEOUT_MS,
             });
         } else {
             throw new AppError('Background removal service is not configured.', 500, 'Background removal service is not configured.');

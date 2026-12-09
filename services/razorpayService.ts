@@ -220,6 +220,30 @@ export const getSubscriptionDetails = async (): Promise<SubscriptionInfo> => {
   return await res.json();
 };
 
+export const cancelUserSubscription = async (
+  subscriptionId?: string,
+  reason?: string,
+): Promise<{ success: boolean; status: string; cancel_at_period_end: boolean; next_billing_date: string; message?: string }> => {
+  const { data: { session } } = await supabase.auth.getSession();
+  const token = session?.access_token || '';
+
+  const res = await fetch('/api/razorpay/cancel-subscription', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+    },
+    body: JSON.stringify({ subscriptionId, reason }),
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to cancel subscription.');
+  }
+
+  return await res.json();
+};
+
 export interface UpdatePaymentMethodParams {
   user: {
     name?: string;

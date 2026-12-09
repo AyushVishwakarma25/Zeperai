@@ -1,5 +1,8 @@
-import React, { useRef, useState, useCallback } from 'react';
-import { removeBackground } from '@imgly/background-removal';
+import React, { useRef, useState, useCallback, useEffect } from 'react';
+import {
+  preloadBackgroundRemovalModel,
+  removeBackgroundWithConfig,
+} from '../../../services/bgRemovalService.js';
 import { useNavigate } from 'react-router-dom';
 import { 
   Sparkles, 
@@ -39,6 +42,10 @@ export const NicheBackgroundRemoverTool: React.FC<Props> = ({
   const [showUpsell, setShowUpsell] = useState(false);
   const [imageDimensions, setImageDimensions] = useState<{ width: number; height: number } | null>(null);
 
+  useEffect(() => {
+    void preloadBackgroundRemovalModel();
+  }, []);
+
   const processFile = useCallback(async (file: File) => {
     setStatus('loading-model');
     setResultUrl(null);
@@ -58,8 +65,9 @@ export const NicheBackgroundRemoverTool: React.FC<Props> = ({
     };
 
     try {
-      const blob = await removeBackground(file, {
-        progress: (key: string, current: number, total: number) => {
+      const blob = await removeBackgroundWithConfig(
+        file,
+        (key: string, current: number, total: number) => {
           if (key.includes('fetch')) {
             setStatus('loading-model');
             setProgressText('Downloading AI neural model weights...');
@@ -73,7 +81,7 @@ export const NicheBackgroundRemoverTool: React.FC<Props> = ({
             setProgress(pct);
           }
         },
-      });
+      );
 
       const resultObjUrl = URL.createObjectURL(blob);
       setResultUrl(resultObjUrl);

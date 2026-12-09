@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { removeBackground } from "@imgly/background-removal";
+import { removeBackgroundWithConfig } from "../../services/bgRemovalService.js";
 import { supabase } from "../../services/supabaseClient.js";
 import { FeaturePricingTable } from "../FeaturePricingTable.js";
 import { compressForUpload } from "../../utils/images.js";
@@ -88,7 +88,12 @@ export default function BackgroundRemoverPro({ onDeductCredits, onRefundCredits,
       }
 
       if (!res.ok) {
-        throw new Error(await readErrorMessage(res));
+        const msg = await readErrorMessage(res);
+        const err: any = new Error(msg);
+        if (res.status === 400 || res.status === 402 || res.status === 413 || res.status === 429) {
+          err.noFallback = true;
+        }
+        throw err;
       }
 
       const contentType = res.headers.get('content-type') || '';
@@ -105,12 +110,17 @@ export default function BackgroundRemoverPro({ onDeductCredits, onRefundCredits,
       }
       setResultUrl(URL.createObjectURL(blob));
       setStatus("done");
-    } catch (err) {
+    } catch (err: any) {
+      if (err?.noFallback) {
+        setErrorMsg(err.message || "Request could not be completed.");
+        setStatus("error");
+        return;
+      }
       onRefundCredits(2);
       console.warn("Pro server endpoint unavailable, executing in-browser WebAssembly fallback:", err);
       try {
         setErrorMsg("Server process unavailable (credits refunded). Running local browser AI engine...");
-        const fallbackBlob = await removeBackground(file);
+        const fallbackBlob = await removeBackgroundWithConfig(file);
         setResultUrl(URL.createObjectURL(fallbackBlob));
         setStatus("done");
         setErrorMsg("Server was offline (2 credits refunded). Image processed locally via browser WebAssembly.");

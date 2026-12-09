@@ -186,7 +186,7 @@ export function createCampaignApi(deps: CampaignApiDeps) {
       runId: string,
       creativeIndex: number,
       payload: {
-        component: 'headline' | 'background' | 'product' | 'badge' | 'cta' | 'subheadline';
+        component: 'headline' | 'background' | 'product' | 'badge' | 'cta' | 'subheadline' | 'layout' | 'typography' | 'styling' | 'composition';
         instructions?: string;
         newAssetUrl?: string;
         patchStyles?: Record<string, unknown>;
@@ -223,6 +223,17 @@ export function createCampaignApi(deps: CampaignApiDeps) {
         compositeUrl: string;
         formatStatus: Record<string, any>;
       }>('POST', `/runs/${enc(runId)}/creatives/${creativeIndex}/format-generate`, { targetRatio }),
+    approveFormat: (
+      runId: string,
+      creativeIndex: number,
+      targetRatio: StandardAspectRatio,
+      notes?: string,
+    ) =>
+      request<{
+        success: true;
+        aspectRatio: StandardAspectRatio;
+        formatStatus: Record<string, any>;
+      }>('POST', `/runs/${enc(runId)}/creatives/${creativeIndex}/format-approve`, { targetRatio, notes }),
     setCreativeApproval: (
       runId: string,
       creativeIndex: number,
@@ -238,7 +249,7 @@ export function createCampaignApi(deps: CampaignApiDeps) {
       }>('POST', `/runs/${enc(runId)}/creatives/${creativeIndex}/approve`, { action, notes }),
     getMetaPackage: (runId: string) =>
       request<{ success: true; package: MetaCampaignPackage }>('POST', `/runs/${enc(runId)}/meta-package`),
-    getExportZipUrl: (runId: string) => `/api/campaign/runs/${enc(runId)}/export-zip`,
+    getExportZipUrl: (runId: string) => `/api/campaign-studio/runs/${enc(runId)}/export-zip`,
     editStep: (runId: string, agent: CampaignAgent, output: unknown) =>
       request<StepResult>('PUT', `/runs/${enc(runId)}/steps/${enc(agent)}/output`, { output }),
     approveStep: (runId: string, agent: CampaignAgent) => request<ApproveResult>('POST', `/runs/${enc(runId)}/steps/${enc(agent)}/approve`),

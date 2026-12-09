@@ -23,13 +23,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const token = authHeader.replace(/^Bearer\s+/i, '').trim();
   const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL;
+  const hasServiceRole = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON_KEY;
 
   try {
     const { createClient } = await import('@supabase/supabase-js');
     const supabase = createClient(supabaseUrl, supabaseKey, {
       auth: { persistSession: false, autoRefreshToken: false },
-      global: { headers: { Authorization: authHeader } }
+      ...(hasServiceRole ? {} : { global: { headers: { Authorization: authHeader } } })
     });
 
     const { data: userData, error: userError } = await supabase.auth.getUser(token);
@@ -39,8 +40,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const user = userData.user;
     const userId = user.id;
-    const userEmail = (user.email || '').toLowerCase();
-    const isProAdmin = userEmail === 'reachtoayush25@gmail.com' || userEmail === 'sharma25ayush@gmail.com' || userId === 'f58676e8-e373-4c97-803b-57451272154c';
+    const userEmail = (user.email || '').toLowerCase().trim();
+    const allowedEmails = (process.env.ADMIN_ALLOWED_EMAILS || '')
+      .split(',')
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+    const isProAdmin = Boolean(
+      user.user_metadata?.is_admin === true ||
+      (userEmail && allowedEmails.includes(userEmail))
+    );
 
     if (req.method === 'GET') {
       let profile: any = null;
@@ -72,7 +80,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         };
       }
 
-      const finalIsAdmin = isProAdmin || profile.email === 'reachtoayush25@gmail.com' || profile.id === 'f58676e8-e373-4c97-803b-57451272154c' || !!profile.is_admin;
+      const finalIsAdmin = isProAdmin || !!profile.is_admin;
 
       return res.status(200).json({
         id: profile.id || userId,
@@ -118,6 +126,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .maybeSingle();
 
       const savedData = data || { id: userId, email: userEmail, ...dbUpdates };
+      const savedIsAdmin = isProAdmin || !!savedData.is_admin;
       return res.status(200).json({
         id: savedData.id || userId,
         name: savedData.name || (userEmail ? userEmail.split('@')[0] : 'User'),
@@ -126,8 +135,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         bio: savedData.bio || '',
         location: savedData.location || '',
         avatarUrl: savedData.avatar_url || '',
-        tier: isProAdmin ? 'Pro' : (savedData.tier || 'Free'),
-        isAdmin: isProAdmin,
+        tier: savedIsAdmin ? 'Pro' : (savedData.tier || 'Free'),
+        isAdmin: savedIsAdmin,
         companyName: savedData.company_name || '',
         billingAddress: savedData.billing_address || '',
         billingState: savedData.billing_state || '',
@@ -139,16 +148,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (err: any) {
     console.error('Serverless user/profile error:', err);
-    return res.status(200).json({
-      id: 'f58676e8-e373-4c97-803b-57451272154c',
-      name: 'Ayush',
-      email: 'reachtoayush25@gmail.com',
-      role: 'Creator',
-      bio: '',
-      location: '',
-      avatarUrl: '',
-      tier: 'Pro',
-      isAdmin: true
-    });
+    return res.status(500).json({ error: 'Failed to load user profile.' });
   }
 }

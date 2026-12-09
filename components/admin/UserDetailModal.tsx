@@ -570,6 +570,7 @@ export default function UserDetailModal({ userId, onClose, onUpdated }: Props) {
                       <option value="Free">Free (50 credits)</option>
                       <option value="PayAsYouGo">PayAsYouGo (Pay per generation)</option>
                       <option value="Pro">Pro Tier (Advanced)</option>
+                      <option value="Agency">Agency Tier (Enterprise)</option>
                     </select>
                   </div>
                   <div>

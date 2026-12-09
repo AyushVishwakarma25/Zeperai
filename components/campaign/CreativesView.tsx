@@ -64,7 +64,7 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
   const needsRevisionCount = displayAssets.filter((a) => resolveCreativeLifecycleStatus(a) === 'Needs Revision').length;
   const qaIncompleteCount = displayAssets.filter((a) => resolveCreativeLifecycleStatus(a) === 'QA Incomplete').length;
   const failedCount = displayAssets.filter((a) => resolveCreativeLifecycleStatus(a) === 'Failed').length;
-  const isExportEligible = approvedCount > 0;
+  const isExportEligible = displayAssets.some((a) => isCreativeEligibleForExport(a, false));
 
   const handleSelectRatio = async (creativeIndex: number, targetRatio: StandardAspectRatio) => {
     setSelectedRatio((prev) => ({ ...prev, [creativeIndex]: targetRatio }));
@@ -153,6 +153,39 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
     }
   };
 
+  // Explicit Placement Format Approval Handler
+  const handleApproveFormat = async (creativeIndex: number, targetRatio: StandardAspectRatio) => {
+    setBusyIndex(creativeIndex);
+    setErrorMsg(null);
+    try {
+      await campaignApi.approveFormat(runId, creativeIndex, targetRatio);
+      if (notify) notify(`Creative #${creativeIndex} (${targetRatio}) approved!`, 'success');
+      if (onRefresh) await onRefresh();
+    } catch (err: any) {
+      const msg = err.message || `Failed to approve ${targetRatio} format`;
+      setErrorMsg(msg);
+      if (notify) notify(msg, 'error');
+    } finally {
+      setBusyIndex(null);
+    }
+  };
+
+  const handleEvaluateCreative = async (creativeIndex: number) => {
+    setBusyIndex(creativeIndex);
+    setErrorMsg(null);
+    try {
+      await campaignApi.evaluateCreative(runId, creativeIndex);
+      if (notify) notify(`Creative #${creativeIndex} visual QA completed.`, 'success');
+      if (onRefresh) await onRefresh();
+    } catch (err: any) {
+      const msg = err.message || 'Failed to run QA evaluation';
+      setErrorMsg(msg);
+      if (notify) notify(msg, 'error');
+    } finally {
+      setBusyIndex(null);
+    }
+  };
+
   const handleOpenMetaPackage = async () => {
     setMetaPackageModalOpen(true);
     if (metaPackage) return;
@@ -231,7 +264,7 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
       const { supabase } = await import('../../services/supabaseClient.js');
       const session = await supabase.auth.getSession();
       const token = session.data.session?.access_token;
-      const res = await fetch(`/api/campaign/runs/${encodeURIComponent(runId)}/export-zip`, {
+      const res = await fetch(`/api/campaign-studio/runs/${encodeURIComponent(runId)}/export-zip`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       if (!res.ok) {
@@ -385,10 +418,29 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
           const hardRuleFailures = overlay.evaluation?.hardRuleFailures ?? [];
           const hasCriticalFailures = hardRuleFailures.length > 0;
           const isApproved = lifecycleStatus === 'Approved';
+          const canApproveCreative =
+            asset.status === 'ready' &&
+            !hasCriticalFailures &&
+            overlay.evaluation?.status === 'passed' &&
+            overlay.evaluation?.approvalEligible === true &&
+            overlay.evaluation?.visual?.checksRun === true &&
+            overlay.evaluation?.visual?.status === 'passed';
 
           // Format status
           const formatDetail = overlay.formatStatus?.[currentRatio];
-          const isNativeAiFormat = formatDetail?.status === 'ai_generated' || currentRatio === '1:1';
+          const isAiFormatReady = (status?: string) =>
+            status === 'ai_generated' ||
+            status === 'ready_for_review' ||
+            status === 'needs_revision' ||
+            status === 'approved';
+          const isNativeAiFormat = currentRatio === '1:1' || isAiFormatReady(formatDetail?.status);
+          const formatPassesApproval =
+            formatDetail?.status === 'ready_for_review' &&
+            formatDetail?.evaluation?.status === 'passed' &&
+            formatDetail?.evaluation?.approvalEligible === true &&
+            formatDetail?.evaluation?.visual?.checksRun === true &&
+            formatDetail?.evaluation?.visual?.status === 'passed' &&
+            (formatDetail?.evaluation?.hardRuleFailures?.length ?? 0) === 0;
 
           // Preview Source
           const previewSrc =
@@ -452,7 +504,8 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
                   {(['1:1', '4:5', '9:16', '1.91:1'] as const).map((ratio) => {
                     const isSelected = currentRatio === ratio;
                     const adapting = isAdapting[`${asset.creative_index}-${ratio}`];
-                    const isAi = overlay.formatStatus?.[ratio]?.status === 'ai_generated' || ratio === '1:1';
+                    const rStatus = overlay.formatStatus?.[ratio]?.status;
+                    const isAi = ratio === '1:1' || isAiFormatReady(rStatus);
 
                     return (
                       <button
@@ -475,8 +528,22 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
                         </span>
                         {isAi && ratio !== '1:1' && (
                           <span
-                            className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-emerald-500'}`}
-                            title="Native AI Resized"
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isSelected
+                                ? 'bg-white'
+                                : rStatus === 'approved'
+                                  ? 'bg-emerald-500'
+                                  : rStatus === 'needs_revision'
+                                    ? 'bg-amber-500'
+                                    : 'bg-sky-500'
+                            }`}
+                            title={
+                              rStatus === 'approved'
+                                ? 'AI Format Approved'
+                                : rStatus === 'needs_revision'
+                                  ? 'AI Format Needs Revision'
+                                  : 'AI Resized — Ready for Review'
+                            }
                           />
                         )}
                       </button>
@@ -592,8 +659,8 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
                         </button>
                       </div>
 
-                      {/* AI Resizing Prompt Banner (If format is not yet AI expanded) */}
-                      {currentRatio !== '1:1' && !isNativeAiFormat && !readOnly && (
+                      {/* AI Resizing Prompt Banner (If format is not yet AI expanded or failed/needs revision) */}
+                      {currentRatio !== '1:1' && (!isNativeAiFormat || formatDetail?.status === 'failed' || formatDetail?.status === 'needs_revision') && !readOnly && (
                         <div className="absolute top-2.5 left-2.5">
                           <button
                             type="button"
@@ -602,8 +669,8 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600/90 hover:bg-indigo-700 text-white text-[10px] font-bold shadow-lg backdrop-blur-xs transition-colors cursor-pointer"
                             title="Generate native AI background visual tailored specifically for this aspect ratio"
                           >
-                            <Icon name="sparkles" className="w-3 h-3 text-indigo-200" />
-                            <span>AI Resize Format</span>
+                            {isAiResizing ? <Spinner className="w-3 h-3 text-white" /> : <Icon name="sparkles" className="w-3 h-3 text-indigo-200" />}
+                            <span>{isAiResizing ? 'AI Resizing…' : isNativeAiFormat ? 'Regenerate AI Format' : 'AI Resize Format'}</span>
                           </button>
                         </div>
                       )}
@@ -637,10 +704,10 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
                       <div className="relative group">
                         <button
                           type="button"
-                          disabled={isBusy || hasCriticalFailures}
+                          disabled={isBusy || !canApproveCreative}
                           onClick={() => handleApprovalAction(asset.creative_index, 'approve')}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold shadow-2xs transition-all ${
-                            hasCriticalFailures
+                            !canApproveCreative
                               ? 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300'
                               : 'bg-primary hover:bg-primary-dark text-white cursor-pointer'
                           }`}
@@ -648,12 +715,51 @@ export const CreativesView: React.FC<Props> = ({ runId, assets = [], readOnly = 
                           <Icon name="check" className="w-3.5 h-3.5" />
                           <span>Approve Creative</span>
                         </button>
-                        {hasCriticalFailures && (
-                          <div className="absolute left-0 bottom-full mb-1.5 w-60 p-2 rounded-lg bg-slate-900 text-white text-[10px] shadow-xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-20">
-                            Cannot approve: critical compliance failures must be resolved first.
+                        {!canApproveCreative && (
+                          <div className="absolute left-0 bottom-full mb-1.5 w-64 p-2 rounded-lg bg-slate-900 text-white text-[10px] shadow-xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                            {hasCriticalFailures
+                              ? 'Cannot approve: critical compliance failures must be resolved first.'
+                              : 'Cannot approve until visual QA passes all mandatory verification checks.'}
                           </div>
                         )}
                       </div>
+                    )}
+
+                    {currentRatio !== '1:1' && formatDetail?.status === 'approved' && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                        <Icon name="check-circle" className="w-3 h-3" />
+                        <span>{currentRatio} Approved</span>
+                      </span>
+                    )}
+
+                    {currentRatio !== '1:1' && formatDetail?.status === 'ready_for_review' && (
+                      <button
+                        type="button"
+                        disabled={isBusy || !formatPassesApproval}
+                        onClick={() => handleApproveFormat(asset.creative_index, currentRatio)}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                          formatPassesApproval
+                            ? 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 cursor-pointer'
+                            : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                        }`}
+                        title={formatPassesApproval ? `Approve ${currentRatio} placement for export` : 'Placement visual QA must pass before approval'}
+                      >
+                        <Icon name="check" className="w-3 h-3" />
+                        <span>Approve {currentRatio}</span>
+                      </button>
+                    )}
+
+                    {!readOnly && (!overlay.evaluation || overlay.evaluation.status === 'unverified') && (
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleEvaluateCreative(asset.creative_index)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 transition-colors cursor-pointer"
+                        title="Run visual QA evaluation on this creative"
+                      >
+                        <Icon name="shield-check" className="w-3.5 h-3.5" />
+                        <span>Run QA</span>
+                      </button>
                     )}
 
                     <button

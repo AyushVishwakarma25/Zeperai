@@ -3,7 +3,8 @@ import { Icon } from './ui/Icon.js';
 import { Button } from './ui/Button.js';
 import { 
   getSubscriptionDetails, 
-  openUpdatePaymentMethodCheckout, 
+  openUpdatePaymentMethodCheckout,
+  cancelUserSubscription,
   SubscriptionInfo 
 } from '../services/razorpayService.js';
 
@@ -125,23 +126,32 @@ export const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ 
     }
   };
 
-  const handleConfirmCancel = () => {
+  const handleConfirmCancel = async () => {
     setIsCancelling(true);
-    setTimeout(() => {
-      setIsCancelling(false);
+    setStatusMessage(null);
+    try {
+      const result = await cancelUserSubscription(subInfo?.subscription_id);
       setShowCancelModal(false);
       if (subInfo) {
         setSubInfo({
           ...subInfo,
-          status: 'cancelled',
-          next_billing_date: 'Cancels at end of cycle'
+          status: (result.status as any) || 'cancelled',
+          next_billing_date: result.next_billing_date || 'Cancels at end of cycle'
         });
       }
       setStatusMessage({
         type: 'success',
-        text: 'Auto-renewal disabled. Your current plan credits will remain active until the end of your billing cycle.'
+        text: result.message || 'Auto-renewal disabled. Your current plan credits will remain active until the end of your billing cycle.'
       });
-    }, 1000);
+    } catch (err: any) {
+      setShowCancelModal(false);
+      setStatusMessage({
+        type: 'error',
+        text: err?.message || 'Failed to disable auto-renewal. Please try again.'
+      });
+    } finally {
+      setIsCancelling(false);
+    }
   };
 
   const currentStatus = subInfo?.status || 'active';

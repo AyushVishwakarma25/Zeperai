@@ -299,7 +299,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
     { name: 'Shopify AI Analytics', credits: Math.max(0, creditsUsed - Math.round(creditsUsed * 0.42) - Math.round(creditsUsed * 0.30) - Math.round(creditsUsed * 0.18)), color: 'bg-amber-500' }
   ];
 
-  const referralCode = `AYUSH15`;
+  const referralCode = `ZEPER-${(user.id || 'STUDIO').replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase()}`;
   const referralLink = `https://www.zeperai.in/join?ref=${referralCode}`;
 
   const handleCopyReferral = () => {
@@ -308,14 +308,35 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
     setTimeout(() => setCopiedReferral(false), 2000);
   };
 
-  const handlePasswordReset = () => {
-    setSecurityToast(`Password reset link sent to ${user.email}`);
-    setTimeout(() => setSecurityToast(null), 3000);
+  const handlePasswordReset = async () => {
+    if (!user.email) {
+      setSecurityToast('No email address found on this account.');
+      setTimeout(() => setSecurityToast(null), 4000);
+      return;
+    }
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (error) throw error;
+      setSecurityToast(`Password reset link sent to ${user.email}`);
+    } catch (err: any) {
+      setSecurityToast(err?.message || 'Failed to send password reset email.');
+    } finally {
+      setTimeout(() => setSecurityToast(null), 4000);
+    }
   };
 
-  const handleSignOutAllDevices = () => {
-    setSecurityToast('Successfully signed out of all other active sessions.');
-    setTimeout(() => setSecurityToast(null), 3000);
+  const handleSignOutAllDevices = async () => {
+    try {
+      const { error } = await supabase.auth.signOut({ scope: 'others' });
+      if (error) throw error;
+      setSecurityToast('Successfully signed out of all other active sessions.');
+    } catch (err: any) {
+      setSecurityToast(err?.message || 'Failed to revoke other active sessions.');
+    } finally {
+      setTimeout(() => setSecurityToast(null), 4000);
+    }
   };
 
   const handleExportData = () => {

@@ -1,5 +1,8 @@
-import React, { useRef, useState, useCallback } from "react";
-import { removeBackground } from "@imgly/background-removal";
+import React, { useRef, useState, useCallback, useEffect } from "react";
+import {
+  preloadBackgroundRemovalModel,
+  removeBackgroundWithConfig,
+} from "../../services/bgRemovalService.js";
 
 export default function BackgroundRemover() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -9,6 +12,10 @@ export default function BackgroundRemover() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    void preloadBackgroundRemovalModel();
+  }, []);
 
   const processFile = useCallback(async (file: File) => {
     setStatus("loading-model");
@@ -21,8 +28,9 @@ export default function BackgroundRemover() {
     setOriginalUrl(objUrl);
 
     try {
-      const blob = await removeBackground(file, {
-        progress: (key: string, current: number, total: number) => {
+      const blob = await removeBackgroundWithConfig(
+        file,
+        (key: string, current: number, total: number) => {
           if (key.includes("fetch")) {
             setStatus("loading-model");
             setProgressText("Downloading AI model weights...");
@@ -36,7 +44,7 @@ export default function BackgroundRemover() {
             setProgress(pct);
           }
         },
-      });
+      );
       const resultObjUrl = URL.createObjectURL(blob);
       setResultUrl(resultObjUrl);
       setStatus("done");

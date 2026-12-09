@@ -33,13 +33,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const token = authHeader.replace(/^Bearer\s+/i, '').trim();
   const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL;
+  const hasServiceRole = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON_KEY;
 
   try {
     const { createClient } = await import('@supabase/supabase-js');
     const supabase = createClient(supabaseUrl, supabaseKey, {
       auth: { persistSession: false, autoRefreshToken: false },
-      global: { headers: { Authorization: authHeader } }
+      ...(hasServiceRole ? {} : { global: { headers: { Authorization: authHeader } } })
     });
 
     const { data: userData, error: userError } = await supabase.auth.getUser(token);
