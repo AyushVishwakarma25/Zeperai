@@ -220,8 +220,8 @@ export const NicheBackgroundRemoverPage: React.FC<Props> = ({
 
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">Background Standard</span>
-                  <div className="text-base font-bold text-emerald-700 mt-1">RGB (255, 255, 255) / Hex #FFFFFF</div>
-                  <p className="text-xs text-stone-500 mt-1.5">True 100% pure white perimeter mandatory</p>
+                  <div className="text-base font-bold text-emerald-700 mt-1">{niche.specs.backgroundRule}</div>
+                  <p className="text-xs text-stone-500 mt-1.5">Marketplace main &amp; catalog policy</p>
                 </div>
 
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs">

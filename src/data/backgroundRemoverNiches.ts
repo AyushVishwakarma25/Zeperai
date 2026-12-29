@@ -1,3 +1,5 @@
+import { NICHE_ENRICHMENT } from './nicheEnrichmentData.js';
+
 export interface NicheFAQ {
   question: string;
   answer: string;
@@ -1461,6 +1463,21 @@ for (const n of ADDITIONAL_NICHES) {
       },
     ],
     relatedSlugs: ['amazon-india-products', 'blinkit-zepto-products', 'flipkart-meesho-sellers', 'jewellery-and-diamonds'],
+  };
+}
+
+// Apply category-specific technical specs, guides, checklists, FAQs, and topical internal links
+for (const [slug, enrichment] of Object.entries(NICHE_ENRICHMENT)) {
+  const existing = BACKGROUND_REMOVER_NICHES[slug];
+  if (!existing) continue;
+  BACKGROUND_REMOVER_NICHES[slug] = {
+    ...existing,
+    specs: enrichment.specs ? { ...existing.specs, ...enrichment.specs } : existing.specs,
+    guideOverview: enrichment.guideOverview,
+    guideSections: enrichment.guideSections,
+    rejectionChecklist: enrichment.rejectionChecklist,
+    faqs: enrichment.faqs,
+    relatedSlugs: enrichment.relatedSlugs,
   };
 }
 

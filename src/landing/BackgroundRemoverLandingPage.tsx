@@ -6,6 +6,7 @@ import { SEO } from '../../components/SEO.js';
 import { BackgroundRemoverProductSchema } from '../../components/StructuredData.js';
 import BackgroundRemoverPro from '../../components/tools/BackgroundRemoverPro.js';
 import BackgroundRemover from '../../components/tools/BackgroundRemover.js';
+import { BACKGROUND_REMOVER_NICHES } from '../data/backgroundRemoverNiches.js';
 
 interface Props {
   user: any;
@@ -60,12 +61,56 @@ export const BackgroundRemoverLandingPage: React.FC<Props> = ({ user, onDeductCr
     }
   };
 
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const allNiches = Object.values(BACKGROUND_REMOVER_NICHES);
+
+  const hubFaqs = [
+    {
+      q: 'Is ZeperAI Free Background Remover really unlimited with no watermarks?',
+      a: 'Yes. The Free Tier runs WebAssembly neural segmentation directly inside your browser, meaning zero server upload queues, zero watermarks, and unlimited transparent PNG or pure RGB (255, 255, 255) white JPEG downloads.',
+    },
+    {
+      q: 'What is the difference between Free Browser Tier and Pro HD Tier?',
+      a: 'The Free Tier runs locally on your device and handles standard e-commerce products, apparel flat-lays, and packaging in ~2 seconds. Pro Tier uses cloud-accelerated matting for ultra-dense jewellery chains, glass refractions, flying hair, and 4K commercial exports.',
+    },
+    {
+      q: 'Does it guarantee pure RGB (255, 255, 255) white for Amazon India and Flipkart?',
+      a: 'Yes. Amazon and Flipkart bots flag off-white backgrounds like RGB (252, 252, 250). Selecting the Pure White background export fills every perimeter pixel with exact Hex #FFFFFF / RGB (255, 255, 255).',
+    },
+    {
+      q: 'How do Blinkit, Zepto, and Swiggy Instamart use transparent PNG packshots?',
+      a: 'Quick-commerce dark-store apps dynamically overlay SKU cards on pastel banners and category tiles. Uploading a transparent PNG avoids ugly white rectangular boxes around pouches, cans, and bottles.',
+    },
+    {
+      q: 'What happens to delicate edges like diamond rings, glass serums, or saree zari?',
+      a: 'Sub-pixel alpha matting separates semi-transparent rims and fine metallic threads without cutting into the subject. For white or glass products, photographing against a contrasting mid-grey surface yields the sharpest rim.',
+    },
+    {
+      q: 'How can I turn my clean cutout into a lifestyle ad creative?',
+      a: 'After exporting your transparent PNG, open ZeperAI Studio with 10 free signup credits to place your product onto marble pedestals, festive sets, or AI model hands in seconds.',
+    },
+  ];
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: hubFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#C8CEFE] flex flex-col">
       <SEO 
-        title="AI Background Remover - Free Instant Background Removal | ZeperAi"
-        description="Remove backgrounds from your product photos in seconds with high precision. Free transparent cutout tool for e-commerce and creative professionals."
+        title="Free AI Background Remover for Product Photos (RGB 255 & PNG) | ZeperAI"
+        description="Remove backgrounds from e-commerce product photos in seconds inside your browser. Export transparent PNGs and Amazon/Flipkart/Blinkit compliant RGB (255, 255, 255) white packshots free."
         canonicalUrl="/tools/background-remover"
+        schema={faqSchema}
       />
       <BackgroundRemoverProductSchema />
       <LandingHeader />
@@ -280,6 +325,157 @@ export const BackgroundRemoverLandingPage: React.FC<Props> = ({ user, onDeductCr
                   <span>→</span>
                 </div>
               </Link>
+            ))}
+          </div>
+
+          {/* Complete 51-Category Canonical Directory */}
+          <div className="mt-12 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">
+                  All {allNiches.length} Category-Specific Background Removers
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Explore dedicated marketplace compliance checklists and cutout presets for every Indian e-commerce SKU type.
+                </p>
+              </div>
+              <Link to="/tools" className="text-xs font-bold text-[#4452FB] hover:underline shrink-0">
+                Browse All Calculators &amp; Tools →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              {allNiches.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={`/tools/remove-background-for-${item.slug}`}
+                  className="text-xs font-medium text-slate-700 hover:text-[#4452FB] hover:bg-slate-50 px-3 py-2 rounded-lg border border-slate-100 transition-colors truncate"
+                >
+                  {item.shortTitle}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2026 Marketplace Spec Comparison Table & Seller Guide */}
+      <section className="py-16 px-4 sm:px-6 bg-white border-t border-slate-200/80">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="text-[#3641C9] text-xs font-bold uppercase tracking-wider mb-2 block">
+              2026 Compliance Reference
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              Indian Marketplace Main-Image Specifications
+            </h2>
+            <p className="text-sm text-slate-600 mt-2">
+              Use the right background standard, pixel resolution, and aspect ratio before uploading to Seller Central or dark-store portals.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 text-slate-700">
+                  <th className="py-3.5 px-4 font-bold">Marketplace</th>
+                  <th className="py-3.5 px-4 font-bold">Recommended Size</th>
+                  <th className="py-3.5 px-4 font-bold">Aspect Ratio</th>
+                  <th className="py-3.5 px-4 font-bold">Background Rule</th>
+                  <th className="py-3.5 px-4 font-bold">Frame Fill</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-600">
+                <tr>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">Amazon India</td>
+                  <td className="py-3.5 px-4">2000 x 2000 px (min 1000 px)</td>
+                  <td className="py-3.5 px-4">1:1 Square</td>
+                  <td className="py-3.5 px-4">Pure White RGB (255, 255, 255)</td>
+                  <td className="py-3.5 px-4">85%+</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">Blinkit / Zepto / Instamart</td>
+                  <td className="py-3.5 px-4">1000 x 1000 px – 1200 x 1200 px</td>
+                  <td className="py-3.5 px-4">1:1 Square</td>
+                  <td className="py-3.5 px-4">Transparent PNG or RGB (255, 255, 255)</td>
+                  <td className="py-3.5 px-4">80% – 90%</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">Flipkart &amp; Meesho</td>
+                  <td className="py-3.5 px-4">1200 x 1200 px (min 500 px)</td>
+                  <td className="py-3.5 px-4">1:1 (3:4 for Apparel)</td>
+                  <td className="py-3.5 px-4">Pure White #FFFFFF Hero</td>
+                  <td className="py-3.5 px-4">80%+</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">Myntra &amp; Ajio</td>
+                  <td className="py-3.5 px-4">1080 x 1440 px / 1440 x 1920 px</td>
+                  <td className="py-3.5 px-4">3:4 Portrait</td>
+                  <td className="py-3.5 px-4">Light Studio Grey #F4F4F4 or White</td>
+                  <td className="py-3.5 px-4">85% height</td>
+                </tr>
+                <tr>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">Shopify D2C &amp; Meta Ads</td>
+                  <td className="py-3.5 px-4">1080 x 1350 px / 2000 x 2000 px</td>
+                  <td className="py-3.5 px-4">4:5 or 1:1</td>
+                  <td className="py-3.5 px-4">Transparent PNG for studio staging</td>
+                  <td className="py-3.5 px-4">Contextual</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Free In-Browser WebAssembly Tier</h3>
+              <p className="text-sm text-slate-600 leading-relaxed mb-3">
+                Runs privately on your own device without uploading proprietary prototype or unreleased SKU images to external queues. Ideal for daily catalog cleaning, FMCG pouches, boxes, footwear, and smartphone shots.
+              </p>
+              <ul className="text-xs text-slate-700 space-y-1.5 font-medium">
+                <li>• Zero signup, zero credits, zero watermarks</li>
+                <li>• Instant Transparent PNG &amp; Pure White RGB (255, 255, 255)</li>
+                <li>• Works offline once cached in browser</li>
+              </ul>
+            </div>
+            <div className="p-6 rounded-2xl bg-indigo-50/60 border border-indigo-200">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Pro HD Tier &amp; AI Studio Staging</h3>
+              <p className="text-sm text-slate-600 leading-relaxed mb-3">
+                Built for tough translucent glass serum bottles, diamond pavé jewellery chains, wispy model hair, and converting clean cutouts into lifestyle Meta &amp; A+ campaign visuals.
+              </p>
+              <ul className="text-xs text-slate-700 space-y-1.5 font-medium">
+                <li>• Cloud-accelerated sub-pixel matting for glass &amp; micro-chains</li>
+                <li>• 1-Click AI lifestyle backgrounds, podiums &amp; model hands</li>
+                <li>• Read our <Link to="/blog/amazon-india-main-image-guidelines-2026-rgb-255-rule" className="text-[#4452FB] underline font-bold">2026 Amazon Image Compliance Guide</Link></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Accordion */}
+      <section className="py-16 px-4 sm:px-6 bg-slate-50 border-t border-slate-200/80">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">FAQ</span>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+              Background Remover Questions &amp; Marketplace Tips
+            </h2>
+          </div>
+          <div className="space-y-3">
+            {hubFaqs.map((faq, idx) => (
+              <div key={faq.q} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                <button
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer"
+                >
+                  <span>{faq.q}</span>
+                  <span className="text-slate-400 text-lg shrink-0">{openFaq === idx ? '−' : '+'}</span>
+                </button>
+                {openFaq === idx && (
+                  <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </div>

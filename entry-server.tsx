@@ -23,7 +23,10 @@ import { ToolsHubPage } from './src/landing/ToolsHubPage.js';
 import { RoasRtoCalculatorPage } from './src/landing/RoasRtoCalculatorPage.js';
 import { CreativeFatigueCalculatorPage } from './src/landing/CreativeFatigueCalculatorPage.js';
 import { QuickCommerceCalculatorPage } from './src/landing/QuickCommerceCalculatorPage.js';
+import { BlogListPage } from './src/landing/BlogListPage.js';
+import { BlogPostPage } from './src/landing/BlogPostPage.js';
 import { ALL_NICHE_SLUGS } from './src/data/backgroundRemoverNiches.js';
+import { BLOG_POSTS } from './src/data/blogPosts.js';
 
 const routeComponents: Record<string, React.FC<any>> = {
   '/': LandingPage,
@@ -35,6 +38,7 @@ const routeComponents: Record<string, React.FC<any>> = {
   '/tools/meta-creative-fatigue': CreativeFatigueCalculatorPage,
   '/tools/quick-commerce-margin-calculator': QuickCommerceCalculatorPage,
   '/tools/background-remover': BackgroundRemoverLandingPage,
+  '/blog': BlogListPage,
   '/terms': TermsPage,
   '/privacy': PrivacyPolicyPage,
   '/cookies': CookiePolicyPage,
@@ -44,6 +48,12 @@ const routeComponents: Record<string, React.FC<any>> = {
 for (const slug of ALL_NICHE_SLUGS) {
   const routePath = `/tools/remove-background-for-${slug}`;
   routeComponents[routePath] = () => React.createElement(NicheBackgroundRemoverPage, { forcedSlug: slug });
+}
+
+// Register all blog post routes for static pre-rendering
+for (const post of BLOG_POSTS) {
+  const routePath = `/blog/${post.slug}`;
+  routeComponents[routePath] = () => React.createElement(BlogPostPage, { forcedSlug: post.slug });
 }
 
 export const prerenderRoutes = Object.keys(routeComponents);

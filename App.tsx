@@ -65,6 +65,8 @@ const CookiePolicyPage = lazyWithRetry(() => import('./src/landing/CookiePolicyP
 const PricingPage = lazyWithRetry(() => import('./src/landing/PricingPage.js'));
 const AboutUsPage = lazyWithRetry(() => import('./src/landing/AboutUsPage.js'));
 const ContactPage = lazyWithRetry(() => import('./src/landing/ContactPage.js'));
+const BlogListPage = lazyWithRetry(() => import('./src/landing/BlogListPage.js'));
+const BlogPostPage = lazyWithRetry<any>(() => import('./src/landing/BlogPostPage.js'));
 
 const dataURLToParts = (dataURL: string) => {
     const parts = dataURL.split(',');
@@ -677,8 +679,8 @@ const AppInternal: React.FC = () => {
       <Route path="/local-seo-audit" element={<Navigate to="/" replace />} />
       <Route path="/about" element={<AboutUsPage />} />
       <Route path="/contact" element={<ContactPage />} />
-      <Route path="/blog" element={<Navigate to="/" replace />} />
-      <Route path="/blog/*" element={<Navigate to="/" replace />} />
+      <Route path="/blog" element={<BlogListPage />} />
+      <Route path="/blog/:slug" element={<BlogPostPage />} />
       <Route path="/login" element={!user ? <LoginPage onLoginSuccess={(session) => setUserProfile(session.user)} /> : <Navigate to={getReturnPath()} replace />} />
       <Route path="/signup" element={!user ? <SignupPage onLoginSuccess={(session) => setUserProfile(session.user)} /> : <Navigate to={getReturnPath()} replace />} />
       <Route path="/dashboard" element={authenticatedAppElement} />

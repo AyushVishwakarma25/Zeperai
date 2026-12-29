@@ -17,7 +17,12 @@ import {
 import { BACKGROUND_REMOVER_NICHES } from '../data/backgroundRemoverNiches.js';
 
 export const ToolsHubPage: React.FC = () => {
-  const featuredNiches = Object.values(BACKGROUND_REMOVER_NICHES).slice(0, 8);
+  const allNiches = Object.values(BACKGROUND_REMOVER_NICHES);
+  const nichesByCategory = allNiches.reduce<Record<string, typeof allNiches>>((acc, niche) => {
+    if (!acc[niche.category]) acc[niche.category] = [];
+    acc[niche.category].push(niche);
+    return acc;
+  }, {});
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -187,29 +192,39 @@ export const ToolsHubPage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {featuredNiches.map((niche) => (
-              <Link
-                key={niche.slug}
-                to={`/tools/${niche.slug}`}
-                className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-emerald-500 hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 group-hover:text-emerald-700 transition">
-                    {niche.marketplace} • {niche.category}
-                  </span>
-                  <h4 className="text-sm font-bold text-slate-900 mt-1 mb-2 line-clamp-2">
-                    {niche.name}
-                  </h4>
-                  <p className="text-xs text-slate-600 line-clamp-2">
-                    {niche.metaDescription}
-                  </p>
+          <div className="space-y-10">
+            {Object.entries(nichesByCategory).map(([category, niches]) => (
+              <div key={category}>
+                <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-200">
+                  <h3 className="text-lg font-bold text-slate-900">{category}</h3>
+                  <span className="text-xs font-semibold text-slate-500">{niches.length} Tools</span>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 group-hover:text-emerald-700 font-bold">
-                  <span>Open Tool</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {niches.map((niche) => (
+                    <Link
+                      key={niche.slug}
+                      to={`/tools/remove-background-for-${niche.slug}`}
+                      className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-emerald-500 hover:shadow-md transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 group-hover:text-emerald-700 transition">
+                          {niche.marketplace}
+                        </span>
+                        <h4 className="text-sm font-bold text-slate-900 mt-1 mb-2 line-clamp-2">
+                          {niche.shortTitle}
+                        </h4>
+                        <p className="text-xs text-slate-600 line-clamp-2">
+                          {niche.metaDescription}
+                        </p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 group-hover:text-emerald-700 font-bold">
+                        <span>Open Tool</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>

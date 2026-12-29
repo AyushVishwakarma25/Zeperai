@@ -5,6 +5,8 @@ Allow: /about
 Allow: /contact
 Allow: /tools/background-remover
 Allow: /tools/
+Allow: /blog
+Allow: /blog/
 Allow: /privacy
 Allow: /terms
 Allow: /cookies

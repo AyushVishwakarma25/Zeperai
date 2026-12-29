@@ -179,6 +179,23 @@ export const LandingHeader: React.FC = () => {
                 }`} />
               </Link>
 
+              {/* Blog Page */}
+              <Link 
+                to="/blog" 
+                className={`group relative px-3 py-1 rounded-full transition-colors duration-200 ${
+                  location.pathname.startsWith('/blog')
+                    ? 'text-white font-semibold'
+                    : 'text-zinc-300 hover:text-white'
+                }`}
+              >
+                <span className="relative z-10">Blog</span>
+                <span className={`absolute bottom-0.5 left-2.5 right-2.5 h-[1.5px] bg-zinc-400 rounded-full origin-left transition-transform duration-200 ease-out pointer-events-none ${
+                  location.pathname.startsWith('/blog')
+                    ? 'scale-x-100'
+                    : 'scale-x-0 group-hover:scale-x-100'
+                }`} />
+              </Link>
+
               {/* About Us Page */}
               <Link 
                 to="/about" 
@@ -380,6 +397,15 @@ export const LandingHeader: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <span>Pricing</span>
+                <ChevronRight className="w-4 h-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" />
+              </Link>
+
+              <Link 
+                to="/blog" 
+                className="group flex items-center justify-between py-2.5 px-3 rounded-xl text-base font-semibold text-zinc-200 hover:text-white hover:bg-zinc-900 transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <span>Blog &amp; Guides</span>
                 <ChevronRight className="w-4 h-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" />
               </Link>
 

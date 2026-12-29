@@ -72,8 +72,10 @@ export const SEO: React.FC<SEOProps> = ({
     };
   }, [resolvedCanonical]);
 
+  const hasCustomBreadcrumb = schemas.some((s) => s && s['@type'] === 'BreadcrumbList');
+
   const allSchemas = [
-    ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+    ...(!hasCustomBreadcrumb && breadcrumbSchema ? [breadcrumbSchema] : []),
     ...schemas,
   ];
 

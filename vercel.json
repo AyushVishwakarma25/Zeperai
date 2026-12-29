@@ -45,16 +45,6 @@
       "source": "/legal/cookie-policy",
       "destination": "https://www.zeperai.in/cookies",
       "permanent": true
-    },
-    {
-      "source": "/blog",
-      "destination": "https://www.zeperai.in/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/:path*",
-      "destination": "https://www.zeperai.in/",
-      "permanent": true
     }
   ],
   "rewrites": [
